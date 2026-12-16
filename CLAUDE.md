@@ -28,4 +28,5 @@ Problemas conhecidos para resolver junto:
 - Atas, teses, trainees, pendências e FAQs usam `window.storage`, que não existe no navegador: nada é salvo.
 - Organograma e rodapé ainda mostram o Davi como Head; o gestor agora é o Bruno.
 - Calendário macro só tem 2026; falta 2027.
+- A aba "Análise por Período" está quebrada: o menu chama `showPage('analise')`, mas não existe `<div id="page-analise">` no HTML (as funções `analisarPeriodo` etc. existem, o bloco HTML se perdeu).
 - Mostre uma prévia (ou descreva) as mudanças visuais antes de publicar na `main`, porque publicar muda o site da equipe na hora.
