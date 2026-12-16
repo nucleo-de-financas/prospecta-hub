@@ -1543,7 +1543,7 @@ const CARTEIRA = [
   {a:"LFT 2031",   t:"Tesouro",  p:0.330, k:"LFT 2031",         cls:"RF Brasil",     long:true,  vol_anual:0.003, convicao:3},
   {a:"NTN-B 2029", t:"Tesouro",  p:0.195, k:"NTNB 2029",        cls:"RF Brasil",     long:true,  vol_anual:0.045, convicao:2},
   {a:"NTN-B 2035", t:"Tesouro",  p:0.145, k:"NTNB 2035",        cls:"RF Brasil",     long:true,  vol_anual:0.060, convicao:2},
-  {a:"BOVA11",     t:"ETF BR",   p:0.070, k:"BOVA11 BZ Equity", cls:"Ações Brasil",  long:true,  vol_anual:0.220, convicao:2},  // entrada 27/11/2026 @ IBOV 166.698,56
+  {a:"BOVA11",     t:"ETF BR",   p:0.070, k:"BOVA11 BZ Equity", cls:"Ações BR",      long:true,  vol_anual:0.220, convicao:2},  // entrada 27/11/2026 @ IBOV 166.698,56
   {a:"IVV",        t:"ETF USD",  p:0.075, k:"IVV US Equity",    cls:"Ações Globais", long:true,  vol_anual:0.160, convicao:2},
   {a:"AVGO",       t:"Ação USD", p:0.030, k:"AVGO US Equity",   cls:"Ações Globais", long:true,  vol_anual:0.300, convicao:2},
   {a:"TTWO",       t:"Ação USD", p:0.030, k:"TTWO US Equity",   cls:"Ações Globais", long:true,  vol_anual:0.350, convicao:2},  // entrada 19/11/2026 @ US$ 212,64
@@ -2627,6 +2627,7 @@ const MESES_LABELS = {
   '2025-09':'set/25','2025-10':'out/25','2025-11':'nov/25','2025-12':'dez/25',
   '2026-01':'jan/26','2026-02':'fev/26','2026-03':'mar/26','2026-04':'abr/26',
   '2026-05':'mai/26','2026-06':'jun/26','2026-07':'jul/26','2026-08':'ago/26',
+  '2026-09':'set/26','2026-10':'out/26','2026-11':'nov/26','2026-12':'dez/26',
 };
 
 async function loadAtribuicao(mes) {
@@ -2710,6 +2711,7 @@ let _atribMesAtual = null;
 const MESES_DISPONIVEIS = [
   '2025-05','2025-06','2025-07','2025-08','2025-09','2025-10','2025-11','2025-12',
   '2026-01','2026-02','2026-03','2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10',
+  '2026-11','2026-12',
 ];
 function navAtribuicao(delta){
   if(!_atribMesAtual)return;
@@ -2946,20 +2948,4 @@ setInterval(function(){
 </script>
 </div><!-- /app-root -->
 </body>
-</html// ── NAVEGAÇÃO DA ATRIBUIÇÃO ──
-let _atribMesAtual = null;
-const MESES_DISPONIVEIS = [
-  '2025-05','2025-06','2025-07','2025-08','2025-09','2025-10','2025-11','2025-12',
-  '2026-01','2026-02','2026-03','2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10',
-];
-
-function navAtribuicao(delta) {
-  if (!_atribMesAtual) return;
-  const idx = MESES_DISPONIVEIS.indexOf(_atribMesAtual);
-  if (idx < 0) return;
-  const novoIdx = idx + delta;
-  if (novoIdx < 0 || novoIdx >= MESES_DISPONIVEIS.length) return;
-  loadAtribuicao(MESES_DISPONIVEIS[novoIdx]);
-}
-
->
+</html>
