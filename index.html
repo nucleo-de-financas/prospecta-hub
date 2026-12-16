@@ -414,9 +414,7 @@ document.addEventListener('DOMContentLoaded',function(){
     </div>
     <div class="sb-section">
       <div class="sb-label">Sistema</div>
-      <div class="nav-item" onclick="showPage('analise',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/></svg><span>Análise por Período</span></div>
       <div class="nav-item" onclick="showPage('risco',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L3 7v10l9 5 9-5V7z"/><polyline points="12 22 12 12"/><path d="M3.3 7l8.7 5 8.7-5"/></svg><span>Gestão de Risco</span></div>
-      <div class="nav-item" onclick="showPage('scorecard',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span>Scorecard</span></div>
     </div>
   </nav>
   <div class="sb-footer">
@@ -714,43 +712,6 @@ document.addEventListener('DOMContentLoaded',function(){
       </div>
     </div>
 
-    <!-- SCORECARD -->
-    <div id="page-scorecard" class="page">
-      <div class="sec-title">Scorecard do fundo</div>
-      <div class="score-grid">
-        <div class="score-card"><div class="score-title">Meses positivos</div><div class="score-val pos">11</div><div class="score-sub">de 13 meses</div></div>
-        <div class="score-card"><div class="score-title">% acima do CDI</div><div class="score-val">61,5%</div><div class="score-sub">8 de 13 meses</div></div>
-        <div class="score-card"><div class="score-title">Melhor mês</div><div class="score-val pos">+3,80%</div><div class="score-sub">Janeiro 2026</div></div>
-        <div class="score-card"><div class="score-title">Pior mês</div><div class="score-val neg">−4,75%</div><div class="score-sub">Março 2026</div></div>
-        <div class="score-card"><div class="score-title">Retorno anualizado</div><div class="score-val">12,53%</div><div class="score-sub">vs CDI 14,85%</div></div>
-        <div class="score-card">
-          <div class="score-title">Saúde do fundo</div>
-          <div class="semaforo" style="margin-top:8px">
-            <div class="sem-dot" style="background:#f59e0b"></div>
-            <div class="sem-label" style="color:#92400e;font-size:13px">Atenção</div>
-          </div>
-          <div class="score-sub" style="margin-top:4px">Drawdown em aberto (−6,86%)</div>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="card" style="margin-bottom:0">
-          <div class="card-hdr"><div class="card-title">Performance por período</div></div>
-          <div class="perf-bar-wrap">
-            <div class="perf-bar-row"><span class="perf-bar-label">1 mês</span><div class="perf-bar"><div class="perf-bar-fill" style="width:0%;background:var(--red)"></div></div><span style="min-width:50px;text-align:right;color:var(--red)">−0,65%</span></div>
-            <div class="perf-bar-row"><span class="perf-bar-label">3 meses</span><div class="perf-bar"><div class="perf-bar-fill" style="width:25%;background:var(--red)"></div></div><span style="min-width:50px;text-align:right;color:var(--red)">−2,74%</span></div>
-            <div class="perf-bar-row"><span class="perf-bar-label">6 meses</span><div class="perf-bar"><div class="perf-bar-fill" style="width:55%;background:var(--black)"></div></div><span style="min-width:50px;text-align:right">+5,82%</span></div>
-            <div class="perf-bar-row"><span class="perf-bar-label">12 meses</span><div class="perf-bar"><div class="perf-bar-fill" style="width:80%;background:var(--black)"></div></div><span style="min-width:50px;text-align:right">+13,54%</span></div>
-          </div>
-        </div>
-        <div class="card" style="margin-bottom:0">
-          <div class="card-hdr"><div class="card-title">Consistência mensal</div></div>
-          <canvas id="chart-score" height="130"></canvas>
-        </div>
-      </div>
-    </div>
-
-    </div>
-
   </main>
 </div>
 
@@ -852,9 +813,6 @@ async function loadFromAPI() {
     ).join('');
   }
 
-  // ── Atualiza Scorecard ──
-  updateScorecard(metricas);
-
   // ── Atualiza gráficos com dados reais ──
   if (cotas && cotas.length > 0) {
     updateChartsFromAPI(cotas, metricas);
@@ -882,43 +840,6 @@ function fmtPL(v) {
   if (!v) return '—';
   if (v >= 1e6) return 'R$ ' + (v/1e6).toFixed(2) + 'M';
   return 'R$ ' + v.toLocaleString('pt-BR', {minimumFractionDigits:0});
-}
-
-function updateScorecard(m) {
-  const el = id => document.getElementById(id);
-  if (!m) return;
-  const monthly = m.monthly || {};
-  const vals = Object.values(monthly);
-  const meses_pos = vals.filter(v => v > 0).length;
-  const meses_neg = vals.filter(v => v < 0).length;
-  const melhor = vals.length ? Math.max(...vals) : 0;
-  const pior   = vals.length ? Math.min(...vals) : 0;
-  const melhorMes = Object.entries(monthly).find(([k,v]) => v === melhor)?.[0] || '';
-  const piorMes   = Object.entries(monthly).find(([k,v]) => v === pior)?.[0] || '';
-
-  const sc = document.querySelector('.score-grid');
-  if (!sc) return;
-  const ddAberto = !m.recovery_date || m.recovery_date === 'None';
-  sc.innerHTML = [
-    {t:'Meses positivos',    v: meses_pos + ' de ' + vals.length, c:'pos'},
-    {t:'% acima do CDI',     v: m.meses_acima_cdi + ' de ' + vals.length + ' meses', c:''},
-    {t:'Melhor mês',         v: fmtPct(melhor) + ' (' + melhorMes + ')', c:'pos'},
-    {t:'Pior mês',           v: fmtPct(pior) + ' (' + piorMes + ')', c:'neg'},
-    {t:'Retorno anualizado', v: fmtPct(m.ret_anual) + ' vs CDI ' + fmtPct(m.cdi_anual), c: m.ret_anual >= m.cdi_anual ? 'pos':'neg'},
-    {t:'Saúde do fundo',     v: ddAberto ? 'Drawdown em aberto (' + fmtPct(m.max_dd) + ')' : 'Normal', sem: ddAberto ? 'amber':'green'},
-  ].map(s =>
-    '<div class="score-card"><div class="score-title">' + s.t + '</div>' +
-    (s.sem ?
-      '<div class="semaforo" style="margin-top:8px"><div class="sem-dot" style="background:' +
-      (s.sem==='green'?'#22c55e':'#f59e0b') + '"></div>' +
-      '<div class="sem-label" style="color:' + (s.sem==='green'?'#15803d':'#92400e') + ';font-size:13px">' +
-      (s.sem==='green'?'Normal':'Atenção') + '</div></div>' +
-      '<div class="score-sub" style="margin-top:4px">' + s.v + '</div>'
-      :
-      '<div class="score-val ' + (s.c||'') + '">' + s.v + '</div>'
-    ) +
-    '</div>'
-  ).join('');
 }
 
 function updateChartsFromAPI(cotas, metricas) {
@@ -1026,19 +947,6 @@ function updateChartsFromAPI(cotas, metricas) {
       scales:{y:{ticks:{callback:v=>v.toFixed(1)+'%',font:{family:'Lora',size:10}},grid:{color:'#f0f0f0'}},
               x:{ticks:{font:{family:'Lora',size:9}}, grid:{display:false}}}}});
   }
-
-  // Score chart
-  const ctxSc = document.getElementById('chart-score');
-  if (ctxSc && !ctxSc._chart) {
-    const vsCDI = monthlyKeys.map((k,i) => monthlyVals[i] - cdiMVals[i]);
-    ctxSc._chart = new Chart(ctxSc, {type:'bar', data:{
-      labels: monthlyKeys.map(k => k.substring(0,7)),
-      datasets:[{label:'vs CDI', data:vsCDI,
-        backgroundColor:vsCDI.map(v=>v>=0?'rgba(10,10,10,0.8)':'rgba(155,28,28,0.7)'), borderRadius:2}]
-    }, options:{responsive:true, plugins:{legend:{display:false}},
-      scales:{y:{ticks:{callback:v=>v.toFixed(1)+'%', font:{family:'Lora',size:10}}, grid:{color:'#f0f0f0'}},
-              x:{ticks:{font:{family:'Lora',size:9}}, grid:{display:false}}}}});
-  }
 }
 
 // ── DADOS ──
@@ -1094,7 +1002,7 @@ function renderAll(){
 }
 
 // ── NAV ──
-const TITLES={dashboard:'Dashboard',carteira:'Carteira',performance:'Performance',scorecard:'Scorecard do Fundo',risco:'Gestão de Risco — Framework Legacy',analise:'Análise por Período'};
+const TITLES={dashboard:'Dashboard',carteira:'Carteira',performance:'Performance',risco:'Gestão de Risco — Framework Legacy'};
 function showPage(id,el){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
@@ -1107,9 +1015,6 @@ function showPage(id,el){
   if(id==='carteira') setTimeout(loadPesosReais,200);
   if(id==='carteira') setTimeout(loadPesosReais,300);
   if(id==='risco') setTimeout(renderRiscoPage,100);
-  if(id==='analise'){ const d=new Date(); document.getElementById('ap-fim').value=d.toISOString().split('T')[0]; const s=new Date(d.getFullYear(),d.getMonth(),1); document.getElementById('ap-inicio').value=s.toISOString().split('T')[0]; }
-  if(id==='scorecard') setTimeout(loadFromAPI,100);
-  if(id==='scorecard') setTimeout(initScoreChart,100);
 }
 
 // ── RESUMO CARTEIRA POR CLASSE ──
@@ -1312,12 +1217,6 @@ function initCharts(){
     {label:'Fundo',data:MONTHLY_FUND,backgroundColor:MONTHLY_FUND.map(v=>v>=0?'rgba(10,10,10,0.8)':'rgba(155,28,28,0.7)'),borderRadius:2},
     {label:'CDI',data:MONTHLY_CDI,backgroundColor:'rgba(154,154,154,0.4)',borderRadius:2}
   ]},options:{responsive:true,plugins:{legend:{labels:{font:{family:'Lora',size:11}}}},scales:{y:{ticks:{callback:v=>v.toFixed(1)+'%',font:{family:'Lora',size:10}},grid:{color:'#f0f0f0'}},x:{ticks:{font:{family:'Lora',size:9}},grid:{display:false}}}}});
-}
-
-function initScoreChart(){
-  const ctx=document.getElementById('chart-score');
-  if(!ctx||ctx._chart) return;
-  ctx._chart=new Chart(ctx,{type:'bar',data:{labels:MONTHLY_LABELS,datasets:[{label:'vs CDI',data:MONTHLY_FUND.map((f,i)=>+(f-MONTHLY_CDI[i]).toFixed(2)),backgroundColor:MONTHLY_FUND.map((f,i)=>f>=MONTHLY_CDI[i]?'rgba(10,10,10,0.8)':'rgba(155,28,28,0.7)'),borderRadius:2}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>v.toFixed(1)+'%',font:{family:'Lora',size:10}},grid:{color:'#f0f0f0'}},x:{ticks:{font:{family:'Lora',size:9}},grid:{display:false}}}}});
 }
 
 // ── PENDINGS ──
@@ -1527,123 +1426,6 @@ function renderRiscoPage(){
   calcularVaRArea();
   renderMapaConvicao();
   renderMatrizCorr();
-}
-
-// ── ANÁLISE POR PERÍODO ──
-function toggleModoAnalise() {
-  const modo = document.getElementById('ap-modo').value;
-  document.getElementById('ap-mes-wrap').style.display = modo === 'mes' ? '' : 'none';
-  document.getElementById('ap-periodo-wrap').style.display = modo === 'periodo' ? 'flex' : 'none';
-}
-
-async function analisarPeriodo() {
-  const modo = document.getElementById('ap-modo').value;
-  let inicio, fim;
-
-  if (modo === 'mes') {
-    const mes = document.getElementById('ap-mes').value;
-    const [ano, m] = mes.split('-').map(Number);
-    inicio = mes + '-01';
-    const lastDay = new Date(ano, m, 0).getDate();
-    fim = mes + '-' + String(lastDay).padStart(2,'0');
-  } else {
-    inicio = document.getElementById('ap-inicio').value;
-    fim    = document.getElementById('ap-fim').value;
-    if (!inicio || !fim) { alert('Preencha as duas datas.'); return; }
-  }
-
-  const cotas = await apiFetch('/api/cotas?limit=500');
-  const metricas = await apiFetch('/api/metricas');
-  if (!cotas || !metricas) { alert('Erro ao buscar dados.'); return; }
-
-  // Filtra cotas do período
-  const sorted = [...cotas].reverse();
-  const periodo = sorted.filter(c => c.data >= inicio && c.data <= fim);
-
-  if (periodo.length === 0) {
-    alert('Nenhum dado encontrado para esse período.');
-    return;
-  }
-
-  // ── Métricas do período ──
-  const cotaIni = periodo[0].cota;
-  const cotaFim = periodo[periodo.length-1].cota;
-  const retorno = (cotaFim / cotaIni) - 1;
-  const rets = periodo.filter(c => c.retorno_dia).map(c => parseFloat(c.retorno_dia));
-  const volD = rets.length > 1 ? Math.sqrt(rets.reduce((s,r) => s + Math.pow(r - rets.reduce((a,b)=>a+b,0)/rets.length, 2), 0) / (rets.length-1)) : 0;
-  const volA = volD * Math.sqrt(252);
-  const melhor = rets.length ? Math.max(...rets) : 0;
-  const pior   = rets.length ? Math.min(...rets) : 0;
-  const diasPos = rets.filter(r => r > 0).length;
-
-  // CDI do período
-  const cdiMonthly = metricas.cdi_monthly || {};
-  let cdiPeriodo = 0;
-  const mesesPeriodo = [...new Set(periodo.map(c => c.data.substring(0,7)))];
-  mesesPeriodo.forEach(m => {
-    const cdiM = cdiMonthly[m] || 0;
-    const diasMes = periodo.filter(c => c.data.startsWith(m)).length;
-    const totalDiasMes = sorted.filter(c => c.data.startsWith(m)).length || 1;
-    cdiPeriodo += cdiM * (diasMes / totalDiasMes);
-  });
-  const alpha = retorno - cdiPeriodo;
-
-  // ── Render KPIs ──
-  const kpiEl = document.getElementById('ap-kpis');
-  kpiEl.innerHTML = [
-    {l:'Retorno no período', v: fmtPct(retorno),    c: retorno >= 0 ? 'pos':'neg'},
-    {l:'CDI no período',     v: fmtPct(cdiPeriodo), c:''},
-    {l:'Alpha',              v: fmtPct(alpha),       c: alpha >= 0 ? 'pos':'neg'},
-    {l:'Vol anualizada',     v: fmtPct(volA),        c:''},
-    {l:'Melhor dia',         v: fmtPct(melhor),      c:'pos'},
-    {l:'Pior dia',           v: fmtPct(pior),        c:'neg'},
-    {l:'Dias positivos',     v: diasPos + ' de ' + rets.length, c:''},
-    {l:'Cota inicial',       v: cotaIni.toFixed(6),  c:''},
-    {l:'Cota final',         v: cotaFim.toFixed(6),  c:''},
-  ].map(k => '<div class="kpi-card"><div class="kpi-label">' + k.l + '</div><div class="kpi-val ' + k.c + '">' + k.v + '</div></div>').join('');
-
-  // ── Render tabela ──
-  const tbody = document.getElementById('ap-tabela-body');
-  tbody.innerHTML = [...periodo].reverse().map(c => {
-    const ret = parseFloat(c.retorno_dia||0);
-    const cdiDia = cdiPeriodo / Math.max(periodo.length,1);
-    const vs = ret - cdiDia;
-    return '<tr>' +
-      '<td>' + c.data + '</td>' +
-      '<td style="font-family:var(--serif);font-weight:700">' + parseFloat(c.cota).toFixed(6) + '</td>' +
-      '<td style="color:' + (ret>=0?'var(--green)':'var(--red)') + ';font-weight:500">' + fmtPct(ret) + '</td>' +
-      '<td style="color:' + (vs>=0?'var(--green)':'var(--red)') + '">' + fmtPct(vs) + '</td>' +
-    '</tr>';
-  }).join('');
-
-  // ── Render gráfico ──
-  const ctx = document.getElementById('ap-chart-retorno');
-  if (ctx._chart) { ctx._chart.destroy(); ctx._chart = null; }
-  const labels = periodo.map(c => c.data.substring(5));
-  const retDiario = periodo.map(c => (parseFloat(c.retorno_dia||0)*100).toFixed(3));
-  ctx._chart = new Chart(ctx, {
-    type:'bar',
-    data:{
-      labels,
-      datasets:[{
-        label:'Retorno diário (%)',
-        data: retDiario,
-        backgroundColor: retDiario.map(v => parseFloat(v)>=0 ? 'rgba(10,10,10,0.8)':'rgba(155,28,28,0.7)'),
-        borderRadius:2
-      }]
-    },
-    options:{
-      responsive:true,
-      plugins:{legend:{display:false}},
-      scales:{
-        y:{ticks:{callback:v=>v+'%',font:{family:'Lora',size:10}},grid:{color:'#f0f0f0'}},
-        x:{ticks:{font:{family:'Lora',size:9},maxTicksLimit:15},grid:{display:false}}
-      }
-    }
-  });
-
-  document.getElementById('ap-resultado').style.display = 'block';
-  document.getElementById('ap-empty').style.display = 'none';
 }
 
 // ── MODAIS ──
