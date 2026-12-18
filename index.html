@@ -175,12 +175,17 @@ th.num,td.num{padding-right:0;padding-left:var(--s4)}
 .deriv-meta{margin-top:2px;font-size:12.5px;color:var(--ink-3);line-height:1.5}
 .deriv-right{display:flex;align-items:center;gap:var(--s4);flex-shrink:0}
 .deriv-notional{min-width:64px;text-align:right;font-size:20px;font-weight:300;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
-.agenda-item{display:flex;gap:var(--s5);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
-.agenda-item:last-child{border-bottom:none}
-.agenda-num{font-size:13px;color:var(--ink-3);min-width:20px;padding-top:3px;font-variant-numeric:tabular-nums}
-.agenda-num::before{content:"0"}
-.agenda-text strong{display:block;font-size:18px;font-weight:300;color:var(--ink);line-height:1.35;letter-spacing:-.01em}
-.agenda-text span{font-size:13px;color:var(--ink-3)}
+/* Destaques do mês */
+.dest-total{font-size:13px;color:var(--ink-3)}
+.dest-total b{font-size:20px;font-weight:300;letter-spacing:-.02em;margin-left:var(--s2)}
+.dest-label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);padding-bottom:var(--s2);border-bottom:1px solid var(--line-2)}
+.dest-label + div{margin-bottom:var(--s6)}
+.dest-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.dest-name{font-size:18px;font-weight:300;letter-spacing:-.01em;color:var(--ink);line-height:1.3}
+.dest-var{display:block;font-size:12.5px;color:var(--ink-3);margin-top:2px}
+.dest-contrib{font-size:22px;font-weight:300;letter-spacing:-.02em;white-space:nowrap;text-align:right}
+.dest-empty{padding:var(--s4) 0;font-size:13px;color:var(--ink-3)}
+.dest-foot{display:flex;justify-content:flex-end;margin-top:auto;padding-top:var(--s2)}
 
 /* ── CARTEIRA ─────────────────────────────────────────────────────── */
 .alert-box{display:flex;flex-direction:column;gap:2px;padding:var(--s3) var(--s4);border-left:2px solid currentColor;font-size:13px;line-height:1.6}
@@ -381,8 +386,8 @@ document.addEventListener('DOMContentLoaded',function(){
     <div class="nav-user">
       <div class="user-av">B</div>
       <div>
-        <div class="user-name">Bruno</div>
-        <div class="user-role">Head of Asset</div>
+        <div class="user-name">Bruno Clini</div>
+        <div class="user-role">Diretor de Asset Management</div>
       </div>
     </div>
   </div>
@@ -425,13 +430,13 @@ document.addEventListener('DOMContentLoaded',function(){
             <div class="deriv-row"><div><div class="deriv-name">Long SONIA 3M U27 (SO3U27)</div><div class="deriv-meta">Entrada 10/11/2026 · Buy 30 contratos @ 95,190 (4,81%) · £30M nocional · target 4,60% (−21bps) · stop 5,00% (+19bps)</div></div><div class="deriv-right"><span class="pill pill-green">Comprado</span><div class="deriv-notional">+0,97% / −0,98%</div></div></div>
 
           </div>
-          <div class="card" style="margin-bottom:0">
-            <div class="card-hdr"><div class="card-title">Agenda do comitê</div></div>
-            <div class="agenda-item"><div class="agenda-num">1</div><div class="agenda-text"><strong>Panorama macro</strong><span>EUA, Brasil, Zona do Euro, China</span></div></div>
-            <div class="agenda-item"><div class="agenda-num">2</div><div class="agenda-text"><strong>Agenda dos BCs</strong><span>Fed, BCB, BCE, BoE</span></div></div>
-            <div class="agenda-item"><div class="agenda-num">3</div><div class="agenda-text"><strong>Revisão de posições</strong><span>Performance, stops, aumentos</span></div></div>
-            <div class="agenda-item"><div class="agenda-num">4</div><div class="agenda-text"><strong>Novas teses</strong><span>PMs e analistas</span></div></div>
-            <div class="agenda-item"><div class="agenda-num">5</div><div class="agenda-text"><strong>Decisões</strong><span>Rebalances, stops, próximos passos</span></div></div>
+          <div class="card" id="destaques" style="margin-bottom:0">
+            <div class="card-hdr"><div class="card-title" id="dest-title">Destaques do mês</div><span class="dest-total" id="dest-total"></span></div>
+            <div class="dest-label">O que mais ajudou</div>
+            <div id="dest-pos"><div class="dest-empty">Carregando…</div></div>
+            <div class="dest-label">O que mais atrapalhou</div>
+            <div id="dest-neg"><div class="dest-empty">Carregando…</div></div>
+            <div class="dest-foot"><button class="btn btn-secondary btn-sm" onclick="abrirAtribuicaoDestaques()">Ver atribuição completa<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
           </div>
         </div>
       </div>
@@ -960,6 +965,45 @@ function renderAll(){
   loadFromAPI();
   // Carrega pesos reais (pode demorar um pouco)
   setTimeout(loadPesosReais, 1000);
+  loadDestaques();
+}
+
+// ── DESTAQUES DO MÊS (Dashboard) ──
+// Mostra os 3 ativos que mais ajudaram e os 3 que mais atrapalharam no último mês fechado,
+// a partir do mesmo endpoint da atribuição (/api/atribuicao). Atualiza sozinho a cada mês.
+let _destMes = null;
+function mesFechadoAnterior(){
+  const d = new Date(); d.setDate(1); d.setMonth(d.getMonth()-1);
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
+}
+async function loadDestaques(){
+  const elP = document.getElementById('dest-pos'), elN = document.getElementById('dest-neg');
+  if (!elP || !elN) return;
+  const pct = (v, casas) => (v>=0?'+':'−') + Math.abs(v*100).toLocaleString('pt-BR',{minimumFractionDigits:casas,maximumFractionDigits:casas}) + '%';
+  // tenta o último mês fechado; se ainda não houver dados, recua até 3 meses
+  let mes = mesFechadoAnterior(), data = null;
+  for (let i=0; i<3 && !data; i++) {
+    try { const r = await apiFetch('/api/atribuicao?mes=' + mes); if (r && r.ativos && r.ativos.length) data = r; } catch(e) {}
+    if (!data) { const [y,m] = mes.split('-').map(Number); const d = new Date(y, m-2, 1); mes = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0'); }
+  }
+  if (!data) {
+    elP.innerHTML = elN.innerHTML = '<div class="dest-empty">Sem dados de atribuição disponíveis.</div>';
+    return;
+  }
+  _destMes = mes;
+  document.getElementById('dest-title').textContent = 'Destaques do mês — ' + (MESES_LABELS[mes] || mes);
+  const ret = data.retorno_mes || 0;
+  document.getElementById('dest-total').innerHTML = 'Fundo<b style="color:' + (ret>=0?'var(--pos)':'var(--neg)') + '">' + pct(ret,2) + '</b>';
+  const validos = data.ativos.filter(a => !a.sem_dados && a.contribuicao != null);
+  const linha = a => `<div class="dest-row"><div><div class="dest-name">${a.ativo}</div><span class="dest-var">${pct(a.var_mes||0,2)} no mês</span></div><div class="dest-contrib" style="color:${a.contribuicao>=0?'var(--pos)':'var(--neg)'}">${pct(a.contribuicao,2)}</div></div>`;
+  const pos = validos.filter(a => a.contribuicao > 0).sort((a,b) => b.contribuicao - a.contribuicao).slice(0,3);
+  const neg = validos.filter(a => a.contribuicao < 0).sort((a,b) => a.contribuicao - b.contribuicao).slice(0,3);
+  elP.innerHTML = pos.length ? pos.map(linha).join('') : '<div class="dest-empty">Nenhum ativo com contribuição positiva.</div>';
+  elN.innerHTML = neg.length ? neg.map(linha).join('') : '<div class="dest-empty">Nenhum ativo com contribuição negativa.</div>';
+}
+function abrirAtribuicaoDestaques(){
+  showPage('performance', null);
+  if (_destMes) setTimeout(() => loadAtribuicao(_destMes), 600);
 }
 
 // ── NAV ──
