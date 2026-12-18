@@ -728,6 +728,7 @@ async function loadFromAPI() {
 
   if (!metricas || !cotas) {
     console.warn('API indisponível — usando dados estáticos');
+    initCharts();
     return;
   }
 
@@ -950,8 +951,10 @@ const DERIV_TESE = {
   "Long SONIA 3M U27 (SO3U27)": {long:true, descr:"Comprado — BoE corta juros; SONIA 3M set/27 cai de 4,81% para 4,60% (−21bps)"},
 };
 
-const MONTHLY_FUND = [0.3000,0.9290,0.2036,0.6091,0.2982,0.3548,0.2020,-0.0300,0.1946,-0.1925,-0.2042,-0.2518,0.3657,0.6670,11.0624,-1.0939,1.8407,-0.8181,-1.5500,0.2144];
-const MONTHLY_CDI  = [1.14,1.14,1.10,1.28,1.16,1.22,1.28,1.05,1.22,1.16,1.00,1.21,1.09,1.07,1.05,1.05,1.03,1.02,1.07,0.35];
+// Reserva (só aparece se a API falhar). Gerado do banco em 18/12/2026, após a correção das cotas diárias de abr/25–mai/26.
+const MONTHLY_FUND = [0.5103,1.3119,0.8110,1.6126,0.7107,1.1116,8.2264,1.7128,1.3119,4.0176,0.8109,-3.8990,2.1138,0.6104,-3.5772,-0.8866,2.0542,-0.0823,-1.3436,0.9557];
+// CDI de nov/26 ainda não cadastrado no backend (PUT /api/cdi?mes=2026-11&taxa=...).
+const MONTHLY_CDI  = [1.14,1.14,1.10,1.28,1.16,1.22,1.28,1.05,1.22,1.16,1.00,1.21,1.09,1.07,1.05,1.05,1.03,1.02,1.07,null];
 const MONTHLY_LABELS = ["abr/25","mai/25","jun/25","jul/25","ago/25","set/25","out/25","nov/25","dez/25","jan/26","fev/26","mar/26","abr/26","mai/26","jun/26","jul/26","ago/26","set/26","out/26","nov/26"];
 
 // ── CARGA INICIAL ──
@@ -1192,9 +1195,9 @@ function initCharts(){
   if(!ctxR) return;
   if(ctxR._chart) ctxR._chart.destroy();
   let fa=1,ca=1;
-  const fd=[1],cd=[1];
+  const fd=[0],cd=[0];
   MONTHLY_FUND.forEach(r=>{fa*=(1+r/100);fd.push(+((fa-1)*100).toFixed(4));});
-  MONTHLY_CDI.forEach(r=>{ca*=(1+r/100);cd.push(+((ca-1)*100).toFixed(4));});
+  MONTHLY_CDI.forEach(r=>{if(r==null){cd.push(null);return;}ca*=(1+r/100);cd.push(+((ca-1)*100).toFixed(4));});
   const labels2=["mar/25",...MONTHLY_LABELS];
   ctxR._chart=new Chart(ctxR,{type:'line',data:{labels:labels2,datasets:[
     {label:'Prospecta FIM',data:fd,borderColor:CHART_COR.fundo,backgroundColor:CHART_COR.fundoFill,borderWidth:2,fill:'origin',tension:.3,pointRadius:2},
