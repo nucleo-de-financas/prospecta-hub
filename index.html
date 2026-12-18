@@ -814,7 +814,7 @@ function fmtNum(v) {
 }
 function fmtPL(v) {
   if (!v) return '—';
-  if (v >= 1e6) return 'R$ ' + (v/1e6).toFixed(1) + 'M';
+  if (v >= 1e6) return 'R$ ' + (v/1e6).toFixed(2) + 'M';
   return 'R$ ' + v.toLocaleString('pt-BR', {minimumFractionDigits:0});
 }
 
