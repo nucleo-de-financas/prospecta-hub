@@ -432,9 +432,9 @@ document.addEventListener('DOMContentLoaded',function(){
           </div>
           <div class="card" id="destaques" style="margin-bottom:0">
             <div class="card-hdr"><div class="card-title" id="dest-title">Destaques do mês</div><span class="dest-total" id="dest-total"></span></div>
-            <div class="dest-label">O que mais ajudou</div>
+            <div class="dest-label">Destaques positivos</div>
             <div id="dest-pos"><div class="dest-empty">Carregando…</div></div>
-            <div class="dest-label">O que mais atrapalhou</div>
+            <div class="dest-label">Destaques negativos</div>
             <div id="dest-neg"><div class="dest-empty">Carregando…</div></div>
             <div class="dest-foot"><button class="btn btn-secondary btn-sm" onclick="abrirAtribuicaoDestaques()">Ver atribuição completa<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
           </div>
@@ -756,7 +756,7 @@ async function loadFromAPI() {
     const fmtMes = m => { if(!m) return ''; const [y,mo] = m.split('-'); const meses=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez']; return meses[parseInt(mo)-1]+'/'+y.slice(2); };
     const fmtData = d => { if(!d) return ''; const dt = new Date(d+'T12:00:00'); return dt.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'2-digit'}); };
     const kpis = [
-      {l:'Cota do fundo',    v: (cotaExibir||metricas.cota_atual||0).toFixed(6), sub:'iniciou em 1,0 em abr/25'},
+      {l:'Cota do fundo',    v: (cotaExibir||metricas.cota_atual||0).toFixed(4), sub:'iniciou em 1,0 em abr/25'},
       {l:'Retorno — ' + fmtMes(mes_label), v: ret_mes ? fmtPct(ret_mes) : '—', sub: fmtData(dataExibir), neg: ret_mes < 0, pos: ret_mes >= 0},
       {l:'Retorno acumulado',v: fmtPct(metricas.ret_total), sub:'desde abr/25 · ' + fmtData(dataExibir), pos: metricas.ret_total >= 0, neg: metricas.ret_total < 0},
       {l:'PL estimado',      v: fmtPL(plExibir||metricas.pl_atual), sub: fmtData(dataExibir)},
