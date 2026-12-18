@@ -4,303 +4,296 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Prospecta FIM — Hub de Gestão</title>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
+/* ════════════════════════════════════════════════════════════════════
+   PROSPECTA FIM — SISTEMA VISUAL (linguagem do site do Núcleo de Finanças)
+   Tudo o que é aparência fica aqui. Para mudar cor, fonte ou espaçamento,
+   altere os tokens abaixo.
+   ════════════════════════════════════════════════════════════════════ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --black:#0a0a0a;--white:#ffffff;
-  --g50:#f8f8f8;--g100:#f0f0f0;--g200:#e0e0e0;--g300:#c8c8c8;
-  --g400:#9a9a9a;--g600:#5a5a5a;--g800:#2a2a2a;
-  --green:#15803d;--green-bg:#dcfce7;
-  --red:#9b1c1c;--red-bg:#fee2e2;
-  --amber:#854d0e;--amber-bg:#fef9c3;
-  --blue:#1e40af;--blue-bg:#dbeafe;
-  --serif:'Libre Baskerville',Georgia,serif;
-  --body:'Lora',Georgia,serif;
-  --sidebar:240px;
+  /* Base */
+  --night:#0A0A0B;          /* faixas escuras, menu, botões */
+  --night-2:#141416;
+  --cream:#F5F4F0;          /* faixas claras de destaque */
+  --paper:#FFFFFF;          /* fundo das seções */
+  --ink:#0A0A0B;            /* texto principal */
+  --ink-2:#4A4B50;          /* texto de apoio */
+  --ink-3:#7C7D82;          /* rótulos e legendas */
+  --ink-4:#A9AAAE;
+  --line:rgba(10,10,11,.10);  /* fios */
+  --line-2:rgba(10,10,11,.18);
+  --on-dark:#F5F4F0;
+  --on-dark-2:rgba(245,244,240,.68);
+  --on-dark-3:rgba(245,244,240,.42);
+  --line-dark:rgba(245,244,240,.12);
+
+  /* Significado (contidos, sem saturar) */
+  --pos:#1E6B47; --pos-bg:#EAF2EC;
+  --neg:#A3302A; --neg-bg:#F7EAE8;
+  --warn:#8A5A12; --warn-bg:#F6EFE1;
+
+  /* Aliases usados pelo código existente */
+  --black:var(--ink); --white:var(--paper);
+  --g50:var(--cream); --g100:var(--line); --g200:var(--line-2); --g300:var(--ink-4);
+  --g400:var(--ink-3); --g600:var(--ink-2); --g800:var(--ink);
+  --green:var(--pos); --green-bg:var(--pos-bg);
+  --red:var(--neg); --red-bg:var(--neg-bg);
+  --amber:var(--warn); --amber-bg:var(--warn-bg);
+  --blue:var(--ink); --blue-bg:var(--cream);
+  --surface:var(--paper); --surface-2:var(--cream); --border:var(--line);
+  --navy-700:var(--ink); --navy-800:#000; --navy-900:var(--night); --navy-100:#E8E6E0; --navy-50:var(--cream);
+
+  /* Tipografia */
+  --font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --display:var(--font);
+  --serif:var(--font); --body:var(--font);
+
+  /* Escala de espaçamento: 4 · 8 · 12 · 16 · 24 · 32 (· 48 · 64 · 88 para seções) */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:88px;
+  --gutter:88px;
+  --maxw:1264px;
+
+  --r:2px;
+  --ease:cubic-bezier(.2,.6,.2,1);
 }
-html,body{height:100%}
-body{font-family:var(--body);background:var(--g50);color:var(--black)}
-#app-root{display:flex}
 
-/* SIDEBAR */
-.sidebar{width:var(--sidebar);min-width:var(--sidebar);background:var(--black);height:100vh;display:flex;flex-direction:column;overflow-y:auto;flex-shrink:0}
-.sb-brand{padding:24px 20px 18px;border-bottom:1px solid #1f1f1f}
-.sb-logo{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.bull-icon{width:34px;height:34px;flex-shrink:0}
-.brand-name{font-family:var(--serif);font-size:12px;font-weight:700;color:var(--white);line-height:1.3}
-.brand-sub{font-size:9px;color:var(--g400);letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
-.sb-section{padding:16px 0 2px}
-.sb-label{font-size:9px;font-weight:600;color:var(--g600);letter-spacing:.12em;text-transform:uppercase;padding:0 20px 6px}
-.nav-item{display:flex;align-items:center;gap:10px;padding:9px 20px;color:var(--g400);font-size:12px;cursor:pointer;transition:all .15s;border-left:2px solid transparent;user-select:none;font-family:var(--body)}
-.nav-item:hover{color:var(--white);background:#141414}
-.nav-item.active{color:var(--white);border-left-color:var(--white);background:#141414}
-.nav-item svg{width:15px;height:15px;flex-shrink:0;opacity:.7}
-.nav-item.active svg{opacity:1}
-.nav-badge{margin-left:auto;background:var(--white);color:var(--black);font-size:9px;font-weight:700;padding:2px 6px;border-radius:20px}
-.sb-footer{margin-top:auto;padding:14px 20px;border-top:1px solid #1f1f1f}
-.user-row{display:flex;align-items:center;gap:8px}
-.user-av{width:28px;height:28px;border-radius:50%;background:var(--white);color:var(--black);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:10px;font-weight:700;flex-shrink:0}
-.user-name{font-size:11px;color:var(--white);font-weight:500}
-.user-role{font-size:10px;color:var(--g400)}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);font-size:14px;line-height:1.55;color:var(--ink);background:var(--paper);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:tabular-nums}
+#app-root{flex-direction:column;height:auto!important;min-height:100vh}
+button{font-family:inherit}
+:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+::selection{background:var(--ink);color:var(--cream)}
 
-/* MAIN */
-.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
-.topbar{background:var(--white);border-bottom:1px solid var(--g200);padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-.page-title{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--black)}
-.topbar-right{display:flex;align-items:center;gap:10px}
-.topbar-date{font-size:11px;color:var(--g400)}
-.content{flex:1;overflow-y:auto;padding:24px;background:var(--g50)}
+/* ── NAVEGAÇÃO SUPERIOR ───────────────────────────────────────────── */
+.site-nav{position:sticky;top:0;z-index:50;background:var(--night);border-bottom:1px solid var(--line-dark)}
+.site-nav-in{max-width:calc(var(--maxw) + 2*var(--gutter));margin:0 auto;height:76px;padding:0 var(--gutter);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--s5)}
+.brand{display:flex;align-items:center;gap:var(--s4);color:var(--on-dark);cursor:pointer;user-select:none}
+.brand img{height:26px;width:auto;display:block}
+.brand-div{width:1px;height:24px;background:var(--line-dark)}
+.brand-name{font-size:15px;font-weight:400;letter-spacing:.01em;color:var(--on-dark);white-space:nowrap}
+.site-links{display:flex;align-items:center;gap:var(--s6)}
+.nav-item{position:relative;font-size:13px;font-weight:400;color:var(--on-dark-2);cursor:pointer;user-select:none;padding:var(--s2) 0;white-space:nowrap;transition:color .2s var(--ease)}
+.nav-item:hover{color:var(--on-dark)}
+.nav-item.active{color:var(--on-dark)}
+.nav-item::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--on-dark);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav-item.active::after,.nav-item:hover::after{transform:scaleX(1)}
+.nav-item svg{display:none}
+.nav-user{justify-self:end;display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s4);border:1px solid rgba(245,244,240,.35);border-radius:var(--r);color:var(--on-dark)}
+.user-av{display:none}
+.user-name{font-size:13px;font-weight:500;line-height:1.2}
+.user-role{font-size:12px;color:var(--on-dark-3);line-height:1.2}
 
-/* BUTTONS */
-.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:6px;font-family:var(--body);font-size:12px;cursor:pointer;border:none;transition:all .15s;font-weight:500}
-.btn-primary{background:var(--black);color:var(--white)}
-.btn-primary:hover{background:var(--g800)}
-.btn-secondary{background:var(--white);color:var(--black);border:1px solid var(--g200)}
-.btn-secondary:hover{background:var(--g50)}
-.btn svg{width:13px;height:13px}
-.btn-sm{padding:5px 10px;font-size:11px}
+/* ── HERO ─────────────────────────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 85% 40%,#1A1A1D 0%,var(--night) 55%);color:var(--on-dark);border-bottom:1px solid var(--line-dark)}
+.hero-in{position:relative;z-index:1;max-width:calc(var(--maxw) + 2*var(--gutter));margin:0 auto;padding:var(--s9) var(--gutter) var(--s8)}
+.hero-eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-3);margin-bottom:var(--s5)}
+.page-title{font-size:clamp(40px,6.2vw,84px);font-weight:300;line-height:1.02;letter-spacing:-.02em;color:var(--on-dark);max-width:16ch}
+.topbar-date{display:block;margin-top:var(--s5);font-size:15px;font-weight:300;color:var(--on-dark-2)}
+.topbar-date::first-letter{text-transform:uppercase}
+.hero-mark{position:absolute;right:-2%;top:50%;transform:translateY(-50%);width:min(38vw,540px);opacity:.05;right:4%;pointer-events:none;filter:blur(1.2px)}
 
-/* PAGES */
-.page{display:none}.page.active{display:block}
+/* ── CONTEÚDO ─────────────────────────────────────────────────────── */
+.content{background:var(--paper)}
+.page{display:none;max-width:calc(var(--maxw) + 2*var(--gutter));margin:0 auto;padding:var(--s8) var(--gutter) var(--s9)}
+.page.active{display:block;animation:fadeIn .45s var(--ease)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-/* KPI */
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px}
-.kpi-card{background:var(--white);border:1px solid var(--g200);border-radius:8px;padding:16px 18px}
-.kpi-label{font-size:10px;color:var(--g400);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
-.kpi-val{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--black);line-height:1}
-.kpi-val.pos{color:var(--green)}.kpi-val.neg{color:var(--red)}
-.kpi-sub{font-size:10px;color:var(--g400);margin-top:3px}
+/* Faixa creme que ocupa a largura toda (truque de sombra) */
+.band{background:var(--cream);box-shadow:0 0 0 100vmax var(--cream);clip-path:inset(0 -100vmax)}
 
-/* CARDS */
-.card{background:var(--white);border:1px solid var(--g200);border-radius:8px;padding:18px 22px;margin-bottom:14px}
-.card-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.card-title{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--black)}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;margin-bottom:var(--s7);
+  font-size:clamp(28px,3.2vw,44px);font-weight:300;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
+.sec-title span{font-family:var(--font)!important;font-size:13px!important;font-weight:400!important;color:var(--ink-3)!important;letter-spacing:.02em}
+.sub-title{font-size:24px;font-weight:300;letter-spacing:-.01em;color:var(--ink);margin-bottom:var(--s5)}
 
-/* TABLE */
-table{width:100%;border-collapse:collapse;font-size:12px}
-thead th{text-align:left;padding:7px 10px;font-size:10px;font-weight:600;color:var(--g400);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--g200)}
-tbody td{padding:10px 10px;color:var(--black);border-bottom:1px solid var(--g100);font-family:var(--body);font-size:12px;vertical-align:middle}
-tbody tr:last-child td{border-bottom:none}
-tbody tr:hover td{background:var(--g50)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s8)}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
 
-/* PILLS */
-.pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:500}
-.pill-black{background:var(--black);color:var(--white)}
-.pill-white{background:var(--white);color:var(--black);border:1px solid var(--g200)}
-.pill-green{background:var(--green-bg);color:var(--green)}
-.pill-red{background:var(--red-bg);color:var(--red)}
-.pill-amber{background:var(--amber-bg);color:var(--amber)}
-.pill-blue{background:var(--blue-bg);color:var(--blue)}
+/* Cards = blocos editoriais: sem sombra, só fio no topo */
+.card{background:transparent;border:none;border-top:1px solid var(--ink);padding:var(--s5) 0 0;margin-bottom:var(--s8)}
+.card-hdr{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s5);min-height:36px}
+.card-hdr > span{font-size:13px;color:var(--ink-3)}
+.card-title{font-size:24px;font-weight:300;letter-spacing:-.01em;color:var(--ink);line-height:1.25}
+.panel-muted{background:var(--cream);padding:var(--s5)}
 
-/* PROGRESS */
-.prog{height:4px;background:var(--g100);border-radius:2px;overflow:hidden;margin-top:4px}
-.prog-fill{height:100%;background:var(--black);border-radius:2px}
+/* ── NÚMEROS (KPIs) ───────────────────────────────────────────────── */
+.kpi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:calc(var(--s8) * -1) 0 var(--s8);padding:var(--s7) 0}
+.kpi-card{padding:0 var(--s4);text-align:center;border-left:1px solid var(--line);min-width:0}
+.kpi-card:first-child{border-left:none}
+.kpi-label{order:2;font-size:13px;color:var(--ink-2);margin-top:var(--s3)}
+.kpi-val{font-size:clamp(26px,2.6vw,38px);font-weight:300;letter-spacing:-.03em;line-height:1.1;color:var(--ink);white-space:nowrap}
+.kpi-card{display:flex;flex-direction:column;align-items:center}
+.kpi-val{order:1}
+.kpi-sub{order:3;margin-top:var(--s1);font-size:12px;color:var(--ink-3);line-height:1.4}
+.kpi-val.pos{color:var(--pos)}.kpi-val.neg{color:var(--neg)}
 
-/* DIVIDER */
-.divider{height:1px;background:var(--g200);margin:14px 0}
+/* Métricas da aba Performance */
+.metric{padding:var(--s5) var(--s5) var(--s5) 0;border-bottom:1px solid var(--line)}
+.metric-label{font-size:13px;color:var(--ink-3);margin-bottom:var(--s2)}
+.metric-val{font-size:36px;font-weight:300;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
 
-/* SEC TITLE */
-.sec-title{font-family:var(--serif);font-size:14px;font-weight:700;color:var(--black);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+/* ── BOTÕES ───────────────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);height:38px;padding:0 var(--s4);border-radius:var(--r);border:1px solid transparent;
+  font-size:13px;font-weight:500;line-height:1;cursor:pointer;white-space:nowrap;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
+.btn-sm{height:34px;padding:0 var(--s4)}
+.btn-primary{background:var(--ink);color:var(--cream)}
+.btn-secondary{background:transparent;color:var(--ink);border-color:var(--line-2)}
+.btn-secondary:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn svg{width:14px;height:14px}
 
-/* AGENDA */
-.agenda-item{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--g100)}
+/* ── TABELAS ──────────────────────────────────────────────────────── */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{text-align:left;padding:var(--s3) var(--s4) var(--s3) 0;color:var(--ink-3);font-size:12px;font-weight:400;letter-spacing:.04em;white-space:nowrap;border-bottom:1px solid var(--line-2)}
+tbody td{padding:var(--s4) var(--s4) var(--s4) 0;color:var(--ink);border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr{transition:background .2s var(--ease)}
+tbody tr:hover td{background:rgba(245,244,240,.7)}
+.num{text-align:right!important;white-space:nowrap}
+th.num,td.num{padding-right:0;padding-left:var(--s4)}
+.tbl-total td{font-weight:500;border-bottom:none;border-top:1px solid var(--ink);background:transparent!important}
+#tbody-carteira td:first-child,#dash-posicoes td:first-child{white-space:nowrap;font-weight:500!important}
+.chart-box{position:relative;height:260px}
+.chart-box.lg{height:380px}
+
+/* ── ETIQUETAS ────────────────────────────────────────────────────── */
+.pill{display:inline-flex;align-items:center;height:22px;padding:0 var(--s2);border-radius:var(--r);font-size:12px;font-weight:400;white-space:nowrap;line-height:1;border:1px solid transparent}
+.pill-white{background:transparent;color:var(--ink-2);border-color:var(--line-2)}
+.pill-green{background:var(--pos-bg);color:var(--pos)}
+.pill-red{background:var(--neg-bg);color:var(--neg)}
+.pill-amber{background:var(--warn-bg);color:var(--warn)}
+.pill-blue,.pill-black{background:var(--ink);color:var(--cream)}
+
+/* ── DERIVATIVOS / AGENDA (Dashboard) ─────────────────────────────── */
+.deriv-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.deriv-name{font-size:16px;font-weight:400;color:var(--ink)}
+.deriv-meta{margin-top:2px;font-size:12.5px;color:var(--ink-3);line-height:1.5}
+.deriv-right{display:flex;align-items:center;gap:var(--s4);flex-shrink:0}
+.deriv-notional{min-width:64px;text-align:right;font-size:20px;font-weight:300;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.agenda-item{display:flex;gap:var(--s5);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
 .agenda-item:last-child{border-bottom:none}
-.agenda-num{width:20px;height:20px;border:1px solid var(--g200);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-family:var(--serif);font-weight:700;color:var(--g600);flex-shrink:0;margin-top:1px}
-.agenda-text strong{font-family:var(--serif);font-size:12px;display:block;margin-bottom:1px}
-.agenda-text span{font-size:11px;color:var(--g400)}
+.agenda-num{font-size:13px;color:var(--ink-3);min-width:20px;padding-top:3px;font-variant-numeric:tabular-nums}
+.agenda-num::before{content:"0"}
+.agenda-text strong{display:block;font-size:18px;font-weight:300;color:var(--ink);line-height:1.35;letter-spacing:-.01em}
+.agenda-text span{font-size:13px;color:var(--ink-3)}
 
-/* REUNIAO CARD */
-.reuniao-card{background:var(--white);border:1px solid var(--g200);border-radius:6px;padding:12px 16px;margin-bottom:8px;cursor:pointer;transition:border-color .15s}
-.reuniao-card:hover{border-color:var(--black)}
-.reuniao-data{font-size:10px;color:var(--g400);margin-bottom:3px}
-.reuniao-titulo{font-family:var(--serif);font-size:12px;font-weight:700}
-.reuniao-preview{font-size:11px;color:var(--g600);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ── CARTEIRA ─────────────────────────────────────────────────────── */
+.alert-box{display:flex;flex-direction:column;gap:2px;padding:var(--s3) var(--s4);border-left:2px solid currentColor;font-size:13px;line-height:1.6}
+.alert-ok{background:var(--pos-bg);color:var(--pos)}
+.alert-err{background:var(--neg-bg);color:var(--neg)}
+.alert-warn{background:var(--warn-bg);color:var(--warn)}
+.drift-banner{display:none}
+.drift-banner.visible{display:flex;align-items:flex-start;gap:var(--s3);padding:var(--s3) var(--s4);margin-bottom:var(--s4);background:var(--warn-bg);border-left:2px solid var(--warn)}
+.cls-card{padding:var(--s4) var(--s4) var(--s4) 0;border-bottom:1px solid var(--line)}
+.cls-name{display:flex;align-items:center;gap:var(--s2);font-size:12.5px;color:var(--ink-3);margin-bottom:var(--s1);white-space:nowrap}
+.cls-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.cls-val{font-size:28px;font-weight:300;letter-spacing:-.02em}
+.sinal{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;font-size:13px;cursor:help}
+.sinal-dot{width:7px;height:7px;border-radius:50%}
 
-/* TESE CARD */
-.tese-card{background:var(--white);border:1px solid var(--g200);border-radius:8px;padding:16px 20px;margin-bottom:10px;cursor:pointer;transition:border-color .15s}
-.tese-card:hover{border-color:var(--black)}
-.tese-hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
-.tese-ativo{font-family:var(--serif);font-size:14px;font-weight:700}
-.tese-autor{font-size:11px;color:var(--g400);margin-top:1px}
-.tese-texto{font-size:12px;color:var(--g600);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tese-stop{font-size:11px;color:var(--g400);margin-top:8px;padding-top:8px;border-top:1px solid var(--g100)}
+/* ── ATRIBUIÇÃO (Performance) ─────────────────────────────────────── */
+.atrib-panel{margin-top:var(--s8)}
+.atrib-header,.atrib-bar-row,.atrib-total-row{display:flex;align-items:center;gap:var(--s4)}
+.atrib-header{padding:var(--s3) 0;border-bottom:1px solid var(--line-2)}
+.atrib-header span{font-size:12px!important;font-weight:400!important;color:var(--ink-3)!important;text-transform:none!important;letter-spacing:.04em!important;font-family:var(--font)!important}
+.atrib-bar-row{padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+.atrib-ativo{min-width:150px;font-size:14px;font-weight:500;color:var(--ink)}
+.atrib-peso{min-width:48px;text-align:right;font-size:13px;color:var(--ink-3)}
+.atrib-bar-wrap{flex:1;height:6px;background:var(--cream);position:relative}
+.atrib-bar-fill{position:absolute;top:0;height:100%}
+.atrib-var{min-width:64px;text-align:right;font-size:13px}
+.atrib-contrib{min-width:72px;text-align:right;font-size:13px;font-weight:500}
+.atrib-total-row{padding:var(--s4) 0 0;border-top:1px solid var(--ink);margin-top:-1px}
 
-/* FAQ */
-.faq-item{border-bottom:1px solid var(--g200)}
-.faq-q{display:flex;align-items:center;justify-content:space-between;padding:14px 0;cursor:pointer;font-family:var(--serif);font-size:13px;font-weight:700;gap:10px}
-.faq-q:hover{color:var(--g600)}
-.faq-chevron{transition:transform .2s;color:var(--g400);flex-shrink:0;font-size:16px}
-.faq-a{font-size:12px;color:var(--g600);line-height:1.8;padding-bottom:14px;display:none}
-.faq-a.open{display:block}
-.faq-a ol,.faq-a ul{padding-left:16px;margin-top:4px}
-.faq-a li{margin-bottom:3px}
-.faq-a strong{color:var(--black);font-family:var(--serif)}
-.faq-a code{background:var(--g100);padding:1px 5px;border-radius:3px;font-family:monospace;font-size:11px}
-
-/* MODAL */
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;align-items:center;justify-content:center}
-.modal-overlay.open{display:flex}
-.modal{background:var(--white);border-radius:10px;padding:26px 30px;width:min(520px,92vw);max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
-.modal-title{font-family:var(--serif);font-size:16px;font-weight:700;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between}
-.modal-close{background:none;border:none;cursor:pointer;color:var(--g400);font-size:22px;line-height:1;padding:0}
-.modal-close:hover{color:var(--black)}
-.form-label{display:block;font-size:10px;font-weight:600;color:var(--g600);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;margin-top:12px}
-.form-label:first-of-type{margin-top:0}
-input[type=text],input[type=date],input[type=number],textarea,select{width:100%;padding:8px 11px;border:1px solid var(--g200);border-radius:6px;font-family:var(--body);font-size:12px;color:var(--black);background:var(--white);outline:none;transition:border-color .15s}
-input:focus,textarea:focus,select:focus{border-color:var(--black)}
-textarea{resize:vertical;min-height:72px}
-.modal-footer{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
-.detail-section{margin-bottom:14px}
-.detail-label{font-size:10px;font-weight:600;color:var(--g400);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
-.detail-val{font-size:12px;color:var(--black);line-height:1.7}
-
-/* DERIV */
-.deriv-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--g100)}
-.deriv-row:last-child{border-bottom:none}
-.deriv-name{font-family:var(--serif);font-size:12px;font-weight:700}
-.deriv-meta{font-size:11px;color:var(--g400);margin-top:1px}
-.deriv-right{display:flex;align-items:center;gap:8px}
-.deriv-notional{font-family:var(--serif);font-size:15px;font-weight:700}
-
-/* EMPTY */
-.empty{text-align:center;padding:40px 20px;color:var(--g400)}
-.empty-icon{font-size:32px;margin-bottom:10px;opacity:.35}
-.empty p{font-size:12px;line-height:1.6}
-
-/* CALENDAR */
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
-.cal-header{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:4px}
-.cal-day-name{text-align:center;font-size:10px;font-weight:600;color:var(--g400);padding:4px 0;letter-spacing:.06em;text-transform:uppercase}
-.cal-cell{min-height:72px;padding:6px;border:1px solid var(--g100);border-radius:4px;background:var(--white);vertical-align:top;font-size:10px;cursor:default}
-.cal-cell.other-month{background:var(--g50);opacity:.5}
-.cal-cell.today{border-color:var(--black);background:#f8f8f8}
-.cal-cell.has-event{border-color:var(--g300)}
-.cal-date{font-family:var(--serif);font-size:11px;font-weight:700;margin-bottom:3px;color:var(--black)}
-.cal-cell.today .cal-date{background:var(--black);color:var(--white);width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px}
-.cal-event{font-size:9px;padding:2px 4px;border-radius:3px;margin-bottom:2px;line-height:1.3;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.ev-us{background:#dbeafe;color:#1e3a8a}
-.ev-br{background:#dcfce7;color:#14532d}
-.ev-eu{background:#f3e8ff;color:#581c87}
-.ev-jp{background:#fef9c3;color:#713f12}
-.ev-fund{background:#f1f5f9;color:#334155;border:1px solid var(--g200)}
-.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.cal-month-title{font-family:var(--serif);font-size:14px;font-weight:700}
-.cal-legend{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.leg-item{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--g600)}
-.leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
-
-/* SCORECARD */
-.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
-.score-card{background:var(--white);border:1px solid var(--g200);border-radius:8px;padding:16px 20px}
-.score-title{font-size:10px;color:var(--g400);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
-.score-val{font-family:var(--serif);font-size:24px;font-weight:700}
-.score-sub{font-size:11px;color:var(--g400);margin-top:3px}
-.semaforo{display:flex;align-items:center;gap:8px;margin-top:8px}
-.sem-dot{width:12px;height:12px;border-radius:50%}
-.sem-label{font-size:11px;font-weight:600}
-.perf-bar-wrap{margin-top:6px}
-.perf-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:11px}
-.perf-bar-label{min-width:60px;color:var(--g600)}
-.perf-bar{flex:1;height:6px;background:var(--g100);border-radius:3px;overflow:hidden}
-.perf-bar-fill{height:100%;border-radius:3px}
-
-/* GESTÃO DE RISCO — LEGACY FRAMEWORK */
-.conv-badge{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:10px;font-weight:700;flex-shrink:0}
-.conv-1{background:#f0f0f0;color:#666}
-.conv-2{background:#0A0A0A;color:#fff}
-.conv-3{background:#C9A84C;color:#0A0A0A}
-.var-area-card{background:#fff;border:1px solid var(--g100);border-radius:8px;padding:14px 16px;margin-bottom:10px}
-.var-area-title{font-family:var(--serif);font-size:13px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
-.var-bar{height:6px;background:var(--g100);border-radius:3px;margin-top:6px;overflow:hidden}
-.var-bar-fill{height:100%;border-radius:3px;transition:width .4s ease}
-.corr-cell{width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;border-radius:4px;cursor:default}
-.stop-aciona{background:#fee2e2;border:1px solid #fca5a5;border-radius:6px;padding:8px 12px;font-size:12px;color:var(--red);font-weight:600;margin-bottom:6px}
-.framework-card{background:#fff;border:1px solid var(--g100);border-radius:10px;padding:20px 24px;margin-bottom:16px}
-.framework-num{font-family:var(--serif);font-size:42px;font-weight:700;color:var(--black);line-height:1}
-.framework-label{font-size:11px;color:var(--g400);margin-top:2px;letter-spacing:.04em}
-.framework-desc{font-size:13px;color:var(--g600);margin-top:10px;line-height:1.6}
-.conv-row{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--g100)}
+/* ── GESTÃO DE RISCO ──────────────────────────────────────────────── */
+.var-area-card{padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.var-area-title{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);font-size:16px;font-weight:400;color:var(--ink);margin-bottom:2px}
+.var-area-title > span:last-child{font-size:20px!important;font-weight:300;letter-spacing:-.02em}
+.var-bar{height:3px;background:var(--cream);margin-top:var(--s3);overflow:hidden}
+.var-bar-fill{height:100%;transition:width .5s var(--ease)}
+.conv-badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-size:12px;font-weight:500;flex-shrink:0}
+.conv-1{background:transparent;color:var(--ink-3);box-shadow:inset 0 0 0 1px var(--line-2)}
+.conv-2{background:var(--cream);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.conv-3{background:var(--ink);color:var(--cream)}
+.conv-list{border-top:1px solid var(--ink)}
+.conv-item{display:flex;align-items:center;gap:var(--s4);padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+.conv-row{display:flex;align-items:flex-start;gap:var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
 .conv-row:last-child{border-bottom:none}
+.corr-grid{display:grid;gap:2px;align-items:center;min-width:560px}
+.corr-cell{height:44px;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:default}
+.corr-head{font-size:12px;color:var(--ink-3);text-align:center}
+.framework-card{border-top:1px solid var(--ink);padding:var(--s5) 0 var(--s7)}
+.framework-num{font-size:64px;font-weight:200;color:var(--ink);line-height:1;letter-spacing:-.03em}
+.framework-label{margin-top:var(--s4);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.framework-desc{margin-top:var(--s4);font-size:15px;color:var(--ink-2);line-height:1.7;max-width:52ch}
+.footnote{margin-top:var(--s5);font-size:12.5px;color:var(--ink-3);line-height:1.6}
 
-/* PESOS DINÂMICOS */
-.peso-meta{font-size:11px;color:var(--g400)}
-.peso-real{font-size:12px;font-weight:600;font-family:var(--serif)}
-.desvio-pos{color:var(--green)}
-.desvio-neg{color:var(--red)}
-.desvio-ok{color:var(--g400)}
-.alerta-drift{display:inline-flex;align-items:center;gap:4px;background:var(--amber-bg);color:var(--amber);border:1px solid #fde68a;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600}
-.drift-banner{background:var(--amber-bg);border:1px solid #fde68a;border-radius:8px;padding:12px 16px;margin-bottom:14px;display:none}
-.drift-banner.visible{display:flex;align-items:flex-start;gap:10px}
+/* ── LOGIN ────────────────────────────────────────────────────────── */
+.login-screen{position:fixed;inset:0;z-index:9999;display:grid;grid-template-columns:1.1fr .9fr;background:radial-gradient(110% 120% at 80% 50%,#1A1A1D 0%,var(--night) 60%);color:var(--on-dark);overflow:auto}
+.login-side{display:flex;flex-direction:column;justify-content:space-between;padding:var(--s7) var(--gutter)}
+.login-top{display:flex;align-items:center;gap:var(--s4)}
+.login-top img{height:26px}
+.login-top span{font-size:15px}
+.login-hero{font-size:clamp(48px,6.4vw,92px);font-weight:300;line-height:1.02;letter-spacing:-.025em}
+.login-hero-sub{margin-top:var(--s5);font-size:16px;font-weight:300;color:var(--on-dark-2)}
+.login-foot{font-size:12px;color:var(--on-dark-3)}
+.login-card{align-self:center;justify-self:center;width:100%;max-width:380px;padding:var(--s6)}
+.login-card h2{font-size:24px;font-weight:300;letter-spacing:-.01em;margin-bottom:var(--s6)}
+.field{margin-bottom:var(--s5)}
+.field label{display:block;margin-bottom:var(--s2);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark-3)}
+.field input{width:100%;height:44px;padding:0;border:none;border-bottom:1px solid rgba(245,244,240,.3);background:transparent;
+  font-family:var(--font);font-size:16px;font-weight:300;color:var(--on-dark);outline:none;border-radius:0;transition:border-color .2s var(--ease)}
+.field input::placeholder{color:rgba(245,244,240,.3)}
+.field input:focus{border-bottom-color:var(--on-dark)}
+.login-err{display:none;margin-bottom:var(--s4);padding:var(--s3) var(--s4);border-left:2px solid #E0796F;background:rgba(224,121,111,.1);color:#F0A49C;font-size:13px}
+.login-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:var(--s3);width:100%;height:48px;padding:0 var(--s5);margin-top:var(--s3);border:none;border-radius:var(--r);background:var(--cream);color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;transition:background .2s var(--ease)}
+.login-btn:hover{background:#fff}
+.login-btn svg{width:16px;height:16px}
 
-/* ATRIBUIÇÃO */
-.atrib-panel{margin-top:16px;animation:fadeIn .3s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.atrib-bar-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--g100)}
-.atrib-bar-row:last-child{border-bottom:none}
-.atrib-ativo{font-family:var(--serif);font-weight:700;font-size:12px;min-width:140px}
-.atrib-peso{font-size:11px;color:var(--g400);min-width:36px;text-align:right}
-.atrib-bar-wrap{flex:1;height:8px;background:var(--g100);border-radius:4px;position:relative;overflow:visible}
-.atrib-bar-fill{height:100%;border-radius:4px;position:absolute;top:0}
-.atrib-var{font-size:11px;font-weight:600;min-width:56px;text-align:right}
-.atrib-contrib{font-size:11px;min-width:56px;text-align:right;font-family:var(--serif)}
-.atrib-header{display:flex;align-items:center;gap:8px;padding:0 0 6px;border-bottom:2px solid var(--g200);margin-bottom:4px}
-.atrib-total-row{display:flex;align-items:center;gap:8px;padding:10px 0 0;margin-top:4px;border-top:2px solid var(--g200)}
-
-/* SIMULADOR */
-.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.sim-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-.sim-label{font-size:12px;min-width:160px;font-family:var(--body)}
-.sim-input{width:80px;padding:5px 8px;border:1px solid var(--g200);border-radius:5px;font-family:var(--body);font-size:12px;text-align:right}
-.sim-input:focus{border-color:var(--black);outline:none}
-.sim-total{font-family:var(--serif);font-size:14px;font-weight:700;padding:10px 0;border-top:1px solid var(--g200);margin-top:6px;display:flex;justify-content:space-between}
-.sim-total.ok{color:var(--green)}.sim-total.err{color:var(--red)}
-.alert-box{padding:10px 14px;border-radius:6px;font-size:12px;margin-bottom:8px}
-.alert-warn{background:var(--amber-bg);color:var(--amber);border:1px solid #fde68a}
-.alert-err{background:var(--red-bg);color:var(--red);border:1px solid #fca5a5}
-.alert-ok{background:var(--green-bg);color:var(--green);border:1px solid #86efac}
-
-/* TRAINEE */
-.trainee-card{background:var(--white);border:1px solid var(--g200);border-radius:8px;padding:14px 18px;margin-bottom:8px;cursor:pointer;transition:border-color .15s}
-.trainee-card:hover{border-color:var(--black)}
-.trainee-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.trainee-name{font-family:var(--serif);font-size:13px;font-weight:700}
-.trainee-meta{font-size:11px;color:var(--g400)}
-.nota-bars{display:flex;gap:4px;align-items:flex-end;height:24px}
-.nota-bar{width:18px;border-radius:2px 2px 0 0;min-height:4px}
-.nota-media{font-family:var(--serif);font-size:18px;font-weight:700;margin-left:auto}
-
-/* CARTA */
-.carta-section{margin-bottom:16px}
-.carta-preview{background:var(--g50);border:1px solid var(--g200);border-radius:6px;padding:16px;font-size:12px;line-height:1.8;white-space:pre-wrap;font-family:var(--body);color:var(--g800)}
-
-/* ONBOARDING */
-.ob-step{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--g100)}
-.ob-step:last-child{border-bottom:none}
-.ob-num{width:32px;height:32px;border:1.5px solid var(--black);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:12px;font-weight:700;flex-shrink:0}
-.ob-content strong{font-family:var(--serif);font-size:13px;display:block;margin-bottom:4px}
-.ob-content p{font-size:12px;color:var(--g600);line-height:1.7}
-.ob-content ul{font-size:12px;color:var(--g600);padding-left:16px;margin-top:4px;line-height:1.8}
-.org-chart{display:flex;flex-direction:column;align-items:center;gap:0}
-.org-node{background:var(--black);color:var(--white);padding:8px 20px;border-radius:6px;font-family:var(--serif);font-size:12px;font-weight:700;text-align:center;margin-bottom:0}
-.org-node.secondary{background:var(--white);color:var(--black);border:1.5px solid var(--black)}
-.org-node.tertiary{background:var(--g50);color:var(--black);border:1px solid var(--g300)}
-.org-line{width:1px;height:20px;background:var(--g300);margin:0 auto}
-.org-row{display:flex;gap:12px;justify-content:center;margin-bottom:0}
-.org-branch{display:flex;flex-direction:column;align-items:center}
-.ob-editable{border:1px dashed var(--g300);border-radius:6px;padding:10px 14px;font-size:12px;color:var(--g600);font-family:var(--body);line-height:1.7;min-height:60px;outline:none;margin-top:6px;white-space:pre-wrap}
-.ob-editable:focus{border-color:var(--black);color:var(--black)}
-.ob-editable-hint{font-size:10px;color:var(--g400);margin-top:3px;font-style:italic}
-
-
-@media(max-width:768px){
-  .sidebar{width:50px;min-width:50px}
-  .brand-name,.brand-sub,.sb-label,.nav-item span,.nav-badge,.user-info{display:none}
-  .nav-item{padding:11px;justify-content:center}
-  .grid-2,.grid-3,.sim-grid{grid-template-columns:1fr}
+/* ── TELAS MENORES ────────────────────────────────────────────────── */
+@media (max-width:1280px){
+  :root{--gutter:48px}
+  .kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--s6)}
+  .kpi-card:nth-child(4){border-left:none}
+}
+@media (max-width:1024px){
+  .site-nav-in{grid-template-columns:auto 1fr;height:auto;padding-top:var(--s4);padding-bottom:0;row-gap:var(--s3)}
+  .site-links{grid-column:1 / -1;order:3;overflow-x:auto;gap:var(--s5);padding-bottom:var(--s2)}
+  .grid-2{grid-template-columns:minmax(0,1fr);gap:var(--s6)}
+  .login-screen{grid-template-columns:1fr}
+  .login-side{padding-bottom:0;gap:var(--s7)}
+  .login-card{justify-self:start;padding:var(--s7) var(--gutter);max-width:none}
+  .login-card > *{max-width:420px}
+}
+@media (max-width:720px){
+  :root{--gutter:20px}
+  .brand-div,.brand-name{display:none}
+  .nav-user{padding:var(--s1) var(--s3)}
+  .user-role{display:none}
+  .hero-in{padding:var(--s7) var(--gutter) var(--s6)}
+  .hero-mark{width:90vw;right:-30%;opacity:.05}
+  .page{padding:var(--s6) var(--gutter) var(--s8)}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:calc(var(--s6) * -1);padding:var(--s5) 0}
+  .kpi-card{border-left:none;padding:var(--s3) var(--s2)}
+  .sec-title{margin-bottom:var(--s5)}
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric-val{font-size:28px}
+  .deriv-row{flex-direction:column;align-items:flex-start;gap:var(--s2)}
+  .deriv-notional{text-align:left;min-width:0}
+  .card{margin-bottom:var(--s6)}
+  .framework-num{font-size:48px}
+  .chart-box,.chart-box.lg{height:230px}
+  .atrib-ativo{min-width:92px;font-size:13px}
+  .atrib-bar-wrap,.atrib-header > span:nth-child(3),.atrib-bar-row > span:nth-child(3),.atrib-total-row > span:nth-child(3){display:none}
+  .atrib-header,.atrib-bar-row,.atrib-total-row{justify-content:space-between;gap:var(--s2)}
+  .atrib-peso{min-width:40px}.atrib-var{min-width:56px}.atrib-contrib{min-width:60px}
+  .login-side{padding:var(--s6) var(--gutter) 0}
+  .login-card{padding:var(--s6) var(--gutter) var(--s7)}
 }
 </style>
 </head>
@@ -345,42 +338,26 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 
 <!-- Tela de login -->
-<div id="login-screen" style="position:fixed;inset:0;background:#0a0a0a;display:flex;align-items:center;justify-content:center;z-index:9999;font-family:'Lora',Georgia,serif">
-  <div style="width:340px;padding:40px 36px;background:#0a0a0a;border-radius:12px;border:1px solid #222">
-    <!-- Logo / touro -->
-    <div style="text-align:center;margin-bottom:28px">
-      <img src="data:image/png;base64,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" alt="Prospecta FIM" style="width:72px;height:72px;object-fit:contain;display:block;margin:0 auto 10px">
-      <div style="font-family:'Libre Baskerville',Georgia,serif;font-size:15px;font-weight:700;color:#ffffff;line-height:1.3">Prospecta FIM</div>
-      <div style="font-size:10px;color:#9a9a9a;letter-spacing:.1em;text-transform:uppercase;margin-top:4px">Núcleo de Finanças · Insper</div>
+<div id="login-screen" class="login-screen">
+  <div class="login-side">
+    <div class="login-top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDcgNjUiIGZpbGw9Im5vbmUiPgogIDxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBmaWxsPSIjZjVmNGYwIiBkPSJNIDIwLjQgMS4wIEwgMjAuOSAyLjggTCAxNy4xIDYuMiBMIDE2LjkgNy44IEwgMTMuMSAxMi4yIEwgMTMuMCAxNS42IEwgMTIuMCAxNi40IEwgMTIuOSAxNy4yIEwgMTMuMSAxOC44IEwgMTUuMiAyMC45IEwgMTYuOCAyMS4xIEwgMTkuNCAyMy4wIEwgMjEuOCAyMi45IEwgMjQuMiAyMC4xIEwgMjUuOCAxOS45IEwgMzAuMiAxNS4xIEwgMzEuOCAxNC45IEwgMzUuMiAxMS4xIEwgMzYuOCAxMC45IEwgMzcuMiAxMC4xIEwgNTAuOSAxMC4yIEwgNTAuOSAxMS44IEwgNDcuOCAxNC45IEwgNDYuMiAxNS4xIEwgNDEuOCAxOS45IEwgNDAuMiAyMC4xIEwgMzYuOCAyMy45IEwgMzUuMCAyNC40IEwgMzUuMiAyNS45IEwgMzYuOCAyNi4xIEwgMzcuMiAyNi45IEwgNDIuOCAyOS4xIEwgNDcuOSAzNC4yIEwgNDguMCAzNi42IEwgNDkuMCAzNy40IEwgNDguOCA0NS45IEwgNDYuMSA0Mi44IEwgNDUuOSA0MS4yIEwgNDMuOCAzOS4xIEwgNDIuMiAzOC45IEwgNDAuOCAzNy4xIEwgMzkuMiAzNi45IEwgMzYuNiAzNS4wIEwgMzQuMiAzNC45IEwgMzMuNiAzNC4wIEwgMzEuMiAzMy45IEwgMzAuNiAzMy4wIEwgMjguMiAzMi45IEwgMjcuNiAzMi4wIEwgMjQuMiAzMy4xIEwgMjEuMSAzNi4yIEwgMjEuMCAzNy42IEwgMjYuMiA0Mi45IEwgMjcuOCA0My4xIEwgMzEuMiA0Ni45IEwgMzIuOCA0Ny4xIEwgMzcuMiA1MS45IEwgMzguOCA1Mi4xIEwgNDMuMiA1Ni45IEwgNDQuOCA1Ny4xIEwgNDguMiA2MC45IEwgNDkuOCA2MS4xIEwgNTEuOSA2My4yIEwgNTEuOCA2My45IEwgMzYuMiA2My45IEwgMzMuOCA2MS4xIEwgMzIuMiA2MC45IEwgMjguOCA1Ny4xIEwgMjcuMiA1Ni45IEwgMjIuOCA1Mi4xIEwgMjEuMiA1MS45IEwgMTYuOCA0Ny4xIEwgMTUuMiA0Ni45IEwgMTEuOCA0My4xIEwgMTAuMiA0Mi45IEwgNS4xIDM3LjggTCA1LjEgMzYuMiBMIDguMiAzMy4xIEwgOS44IDMyLjkgTCAxMy4wIDI5LjQgTCAxMC4yIDI4LjkgTCA5LjYgMjguMCBMIDcuMiAyNy45IEwgNi44IDI3LjEgTCA1LjIgMjYuOSBMIDQuOCAyNi4xIEwgMy4yIDI1LjkgTCAyLjEgMjQuOCBMIDEuOSAyMy4yIEwgMS4wIDIyLjYgTCAxLjEgMjEuMiBMIDIuMCAyMC42IEwgMi4xIDE4LjIgTCAyLjkgMTcuOCBMIDMuMSAxNi4yIEwgMTMuMiA2LjEgTCAxNC44IDUuOSBMIDE3LjIgMy4xIEwgMTguOCAyLjkgWiBNIDg3LjQgMi4wIEwgODguOCAyLjEgTCA5MC4yIDMuOSBMIDkxLjggNC4xIEwgOTUuMiA3LjkgTCA5Ni44IDguMSBMIDEwMi45IDE0LjIgTCAxMDMuMSAxNS44IEwgMTA0LjkgMTcuMiBMIDEwNS4xIDE4LjggTCAxMDUuOSAxOS4yIEwgMTA2LjAgMjMuNiBMIDEwMy44IDI1LjkgTCAxMDIuMiAyNi4xIEwgOTkuNiAyOC4wIEwgOTcuMiAyOC4xIEwgOTYuNiAyOS4wIEwgOTQuMiAyOS4xIEwgOTMuMCAzMC40IEwgOTQuMiAzMS45IEwgOTUuOCAzMi4xIEwgOTkuMiAzNS45IEwgMTAwLjggMzYuMSBMIDEwMC45IDM3LjggTCA5OC44IDM5LjkgTCA5Ny4yIDQwLjEgTCA5My44IDQzLjkgTCA5Mi4yIDQ0LjEgTCA4OC44IDQ3LjkgTCA4Ny4yIDQ4LjEgTCA4NC44IDUwLjkgTCA4My4yIDUxLjEgTCA3OS44IDU0LjkgTCA3OC4yIDU1LjEgTCA3NC44IDU4LjkgTCA3My4yIDU5LjEgTCA2OS44IDYyLjkgTCA2OC4yIDYzLjEgTCA2Ny42IDY0LjAgTCA1NC4yIDYzLjkgTCA1NC4xIDYzLjIgTCA1Ny4yIDYwLjEgTCA1OC44IDU5LjkgTCA2Mi4yIDU2LjEgTCA2My44IDU1LjkgTCA2Ny4yIDUyLjEgTCA2OC44IDUxLjkgTCA3Mi4yIDQ4LjEgTCA3My44IDQ3LjkgTCA3Ny4yIDQ0LjEgTCA3OC44IDQzLjkgTCA4Mi4yIDQwLjEgTCA4My44IDM5LjkgTCA4NS45IDM3LjggTCA4Ni4wIDM2LjQgTCA4NC44IDM1LjEgTCA4My4yIDM0LjkgTCA4MS42IDMzLjAgTCA3Ni40IDMzLjAgTCA3NS44IDMzLjkgTCA3My4yIDM0LjEgTCA3Mi44IDM0LjkgTCA3MS4yIDM1LjEgTCA3MC42IDM2LjAgTCA2OC4yIDM2LjEgTCA2Ni44IDM3LjkgTCA2NS4yIDM4LjEgTCA2MC4xIDQzLjIgTCA1OS45IDQ1LjggTCA1OC4yIDQ1LjkgTCA1OC4wIDM5LjQgTCA1OS4wIDM4LjYgTCA1OS4xIDM1LjIgTCA2MC45IDMzLjggTCA2MS4xIDMyLjIgTCA2NC4yIDI5LjEgTCA2NS44IDI4LjkgTCA2OC40IDI3LjAgTCA3MC44IDI2LjkgTCA3Mi4wIDI1LjQgTCA3MC44IDI0LjEgTCA2OS4yIDIzLjkgTCA2NS44IDIwLjEgTCA2NC4yIDE5LjkgTCA2MC44IDE2LjEgTCA1OS4yIDE1LjkgTCA1NS44IDEyLjEgTCA1NC4yIDExLjkgTCA1NC4xIDExLjIgTCA1NS40IDEwLjAgTCA2Ni44IDEwLjEgTCA2Ny4yIDEwLjkgTCA2OC44IDExLjEgTCA3MC4yIDEyLjkgTCA3MS44IDEzLjEgTCA3NS4yIDE2LjkgTCA3Ni44IDE3LjEgTCA3OS4yIDE5LjkgTCA4MC44IDIwLjEgTCA4My4yIDIyLjkgTCA4Ny42IDIzLjAgTCA4OC4yIDIyLjEgTCA5MC42IDIyLjAgTCA5MS4yIDIxLjEgTCA5Mi44IDIwLjkgTCA5NC45IDE4LjggTCA5NS4wIDE0LjQgTCA5NC4xIDEzLjggTCA5My45IDExLjIgTCA5Mi4xIDkuOCBMIDkxLjkgOC4yIEwgOTAuMSA2LjggTCA4OS45IDUuMiBMIDg3LjEgMi44IFoiIC8+Cjwvc3ZnPgo=" alt="Núcleo de Finanças Insper"><span class="brand-div"></span><span>Prospecta FIM</span></div>
+    <div>
+      <div class="login-hero">Prospecta<br>FIM</div>
+      <div class="login-hero-sub">Núcleo de Finanças · Insper</div>
     </div>
-
-    <div style="margin-bottom:12px">
-      <div style="font-size:10px;font-weight:600;color:#9a9a9a;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px">Usuário</div>
-      <input id="l-user" type="text" autocomplete="username" placeholder="usuário"
-        style="width:100%;padding:9px 12px;border:1px solid #333;border-radius:6px;font-family:'Lora',Georgia,serif;font-size:13px;color:#fff;background:#1a1a1a;outline:none;transition:border-color .15s"
-        onfocus="this.style.borderColor='#fff'" onblur="this.style.borderColor='#333'">
+    <div class="login-foot">Acesso restrito à equipe Prospecta FIM</div>
+  </div>
+  <div class="login-card">
+    <div class="field">
+      <label for="l-user">Usuário</label>
+      <input id="l-user" type="text" autocomplete="username" placeholder="usuário">
     </div>
-
-    <div style="margin-bottom:20px">
-      <div style="font-size:10px;font-weight:600;color:#9a9a9a;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px">Senha</div>
-      <input id="l-pass" type="password" autocomplete="current-password" placeholder="senha"
-        style="width:100%;padding:9px 12px;border:1px solid #333;border-radius:6px;font-family:'Lora',Georgia,serif;font-size:13px;color:#fff;background:#1a1a1a;outline:none;transition:border-color .15s"
-        onfocus="this.style.borderColor='#fff'" onblur="this.style.borderColor='#333'">
+    <div class="field" style="margin-bottom:var(--s6)">
+      <label for="l-pass">Senha</label>
+      <input id="l-pass" type="password" autocomplete="current-password" placeholder="senha">
     </div>
-
-    <div id="l-err" style="display:none;background:#2a0a0a;color:#f87171;border:1px solid #7f1d1d;padding:8px 12px;border-radius:6px;font-size:12px;margin-bottom:14px;text-align:center">
-      Usuário ou senha incorretos.
-    </div>
-
-    <button onclick="tentarLogin()"
-      style="width:100%;padding:10px;background:#0a0a0a;color:#fff;border:none;border-radius:6px;font-family:'Lora',Georgia,serif;font-size:13px;font-weight:500;cursor:pointer;transition:background .15s"
-      onmouseover="this.style.background='#2a2a2a'" onmouseout="this.style.background='#0a0a0a'">
-      Entrar
-    </button>
-
-    <div style="text-align:center;margin-top:16px;font-size:10px;color:#555">
-      Acesso restrito à equipe Prospecta FIM
-    </div>
+    <div id="l-err" class="login-err">Usuário ou senha incorretos.</div>
+    <button class="login-btn" onclick="tentarLogin()">Entrar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </div>
 </div>
 
@@ -388,28 +365,20 @@ document.addEventListener('DOMContentLoaded',function(){
 <div id="app-root" style="display:none;width:100%;height:100vh">
 
 
-<aside class="sidebar">
-  <div class="sb-brand">
-    <div class="sb-logo">
-      <img src="data:image/png;base64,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" class="bull-icon" alt="Prospecta FIM" style="width:34px;height:34px;object-fit:contain">
-      <div class="brand-name">Prospecta FIM</div>
+<header class="site-nav">
+  <div class="site-nav-in">
+    <div class="brand" onclick="showPage('dashboard',null)">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDcgNjUiIGZpbGw9Im5vbmUiPgogIDxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBmaWxsPSIjZjVmNGYwIiBkPSJNIDIwLjQgMS4wIEwgMjAuOSAyLjggTCAxNy4xIDYuMiBMIDE2LjkgNy44IEwgMTMuMSAxMi4yIEwgMTMuMCAxNS42IEwgMTIuMCAxNi40IEwgMTIuOSAxNy4yIEwgMTMuMSAxOC44IEwgMTUuMiAyMC45IEwgMTYuOCAyMS4xIEwgMTkuNCAyMy4wIEwgMjEuOCAyMi45IEwgMjQuMiAyMC4xIEwgMjUuOCAxOS45IEwgMzAuMiAxNS4xIEwgMzEuOCAxNC45IEwgMzUuMiAxMS4xIEwgMzYuOCAxMC45IEwgMzcuMiAxMC4xIEwgNTAuOSAxMC4yIEwgNTAuOSAxMS44IEwgNDcuOCAxNC45IEwgNDYuMiAxNS4xIEwgNDEuOCAxOS45IEwgNDAuMiAyMC4xIEwgMzYuOCAyMy45IEwgMzUuMCAyNC40IEwgMzUuMiAyNS45IEwgMzYuOCAyNi4xIEwgMzcuMiAyNi45IEwgNDIuOCAyOS4xIEwgNDcuOSAzNC4yIEwgNDguMCAzNi42IEwgNDkuMCAzNy40IEwgNDguOCA0NS45IEwgNDYuMSA0Mi44IEwgNDUuOSA0MS4yIEwgNDMuOCAzOS4xIEwgNDIuMiAzOC45IEwgNDAuOCAzNy4xIEwgMzkuMiAzNi45IEwgMzYuNiAzNS4wIEwgMzQuMiAzNC45IEwgMzMuNiAzNC4wIEwgMzEuMiAzMy45IEwgMzAuNiAzMy4wIEwgMjguMiAzMi45IEwgMjcuNiAzMi4wIEwgMjQuMiAzMy4xIEwgMjEuMSAzNi4yIEwgMjEuMCAzNy42IEwgMjYuMiA0Mi45IEwgMjcuOCA0My4xIEwgMzEuMiA0Ni45IEwgMzIuOCA0Ny4xIEwgMzcuMiA1MS45IEwgMzguOCA1Mi4xIEwgNDMuMiA1Ni45IEwgNDQuOCA1Ny4xIEwgNDguMiA2MC45IEwgNDkuOCA2MS4xIEwgNTEuOSA2My4yIEwgNTEuOCA2My45IEwgMzYuMiA2My45IEwgMzMuOCA2MS4xIEwgMzIuMiA2MC45IEwgMjguOCA1Ny4xIEwgMjcuMiA1Ni45IEwgMjIuOCA1Mi4xIEwgMjEuMiA1MS45IEwgMTYuOCA0Ny4xIEwgMTUuMiA0Ni45IEwgMTEuOCA0My4xIEwgMTAuMiA0Mi45IEwgNS4xIDM3LjggTCA1LjEgMzYuMiBMIDguMiAzMy4xIEwgOS44IDMyLjkgTCAxMy4wIDI5LjQgTCAxMC4yIDI4LjkgTCA5LjYgMjguMCBMIDcuMiAyNy45IEwgNi44IDI3LjEgTCA1LjIgMjYuOSBMIDQuOCAyNi4xIEwgMy4yIDI1LjkgTCAyLjEgMjQuOCBMIDEuOSAyMy4yIEwgMS4wIDIyLjYgTCAxLjEgMjEuMiBMIDIuMCAyMC42IEwgMi4xIDE4LjIgTCAyLjkgMTcuOCBMIDMuMSAxNi4yIEwgMTMuMiA2LjEgTCAxNC44IDUuOSBMIDE3LjIgMy4xIEwgMTguOCAyLjkgWiBNIDg3LjQgMi4wIEwgODguOCAyLjEgTCA5MC4yIDMuOSBMIDkxLjggNC4xIEwgOTUuMiA3LjkgTCA5Ni44IDguMSBMIDEwMi45IDE0LjIgTCAxMDMuMSAxNS44IEwgMTA0LjkgMTcuMiBMIDEwNS4xIDE4LjggTCAxMDUuOSAxOS4yIEwgMTA2LjAgMjMuNiBMIDEwMy44IDI1LjkgTCAxMDIuMiAyNi4xIEwgOTkuNiAyOC4wIEwgOTcuMiAyOC4xIEwgOTYuNiAyOS4wIEwgOTQuMiAyOS4xIEwgOTMuMCAzMC40IEwgOTQuMiAzMS45IEwgOTUuOCAzMi4xIEwgOTkuMiAzNS45IEwgMTAwLjggMzYuMSBMIDEwMC45IDM3LjggTCA5OC44IDM5LjkgTCA5Ny4yIDQwLjEgTCA5My44IDQzLjkgTCA5Mi4yIDQ0LjEgTCA4OC44IDQ3LjkgTCA4Ny4yIDQ4LjEgTCA4NC44IDUwLjkgTCA4My4yIDUxLjEgTCA3OS44IDU0LjkgTCA3OC4yIDU1LjEgTCA3NC44IDU4LjkgTCA3My4yIDU5LjEgTCA2OS44IDYyLjkgTCA2OC4yIDYzLjEgTCA2Ny42IDY0LjAgTCA1NC4yIDYzLjkgTCA1NC4xIDYzLjIgTCA1Ny4yIDYwLjEgTCA1OC44IDU5LjkgTCA2Mi4yIDU2LjEgTCA2My44IDU1LjkgTCA2Ny4yIDUyLjEgTCA2OC44IDUxLjkgTCA3Mi4yIDQ4LjEgTCA3My44IDQ3LjkgTCA3Ny4yIDQ0LjEgTCA3OC44IDQzLjkgTCA4Mi4yIDQwLjEgTCA4My44IDM5LjkgTCA4NS45IDM3LjggTCA4Ni4wIDM2LjQgTCA4NC44IDM1LjEgTCA4My4yIDM0LjkgTCA4MS42IDMzLjAgTCA3Ni40IDMzLjAgTCA3NS44IDMzLjkgTCA3My4yIDM0LjEgTCA3Mi44IDM0LjkgTCA3MS4yIDM1LjEgTCA3MC42IDM2LjAgTCA2OC4yIDM2LjEgTCA2Ni44IDM3LjkgTCA2NS4yIDM4LjEgTCA2MC4xIDQzLjIgTCA1OS45IDQ1LjggTCA1OC4yIDQ1LjkgTCA1OC4wIDM5LjQgTCA1OS4wIDM4LjYgTCA1OS4xIDM1LjIgTCA2MC45IDMzLjggTCA2MS4xIDMyLjIgTCA2NC4yIDI5LjEgTCA2NS44IDI4LjkgTCA2OC40IDI3LjAgTCA3MC44IDI2LjkgTCA3Mi4wIDI1LjQgTCA3MC44IDI0LjEgTCA2OS4yIDIzLjkgTCA2NS44IDIwLjEgTCA2NC4yIDE5LjkgTCA2MC44IDE2LjEgTCA1OS4yIDE1LjkgTCA1NS44IDEyLjEgTCA1NC4yIDExLjkgTCA1NC4xIDExLjIgTCA1NS40IDEwLjAgTCA2Ni44IDEwLjEgTCA2Ny4yIDEwLjkgTCA2OC44IDExLjEgTCA3MC4yIDEyLjkgTCA3MS44IDEzLjEgTCA3NS4yIDE2LjkgTCA3Ni44IDE3LjEgTCA3OS4yIDE5LjkgTCA4MC44IDIwLjEgTCA4My4yIDIyLjkgTCA4Ny42IDIzLjAgTCA4OC4yIDIyLjEgTCA5MC42IDIyLjAgTCA5MS4yIDIxLjEgTCA5Mi44IDIwLjkgTCA5NC45IDE4LjggTCA5NS4wIDE0LjQgTCA5NC4xIDEzLjggTCA5My45IDExLjIgTCA5Mi4xIDkuOCBMIDkxLjkgOC4yIEwgOTAuMSA2LjggTCA4OS45IDUuMiBMIDg3LjEgMi44IFoiIC8+Cjwvc3ZnPgo=" alt="Núcleo de Finanças Insper">
+      <span class="brand-div"></span>
+      <span class="brand-name">Prospecta FIM</span>
     </div>
-    <div class="brand-sub">Núcleo de Finanças · Insper</div>
-  </div>
-  <nav>
-    <div class="sb-section">
-      <div class="sb-label">Principal</div>
-      <div class="nav-item active" onclick="showPage('dashboard',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Dashboard</span></div>
-      <div class="nav-item" onclick="showPage('carteira',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>Carteira</span></div>
-      <div class="nav-item" onclick="showPage('performance',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Performance</span></div>
-    </div>
-    <div class="sb-section">
-      <div class="sb-label">Sistema</div>
-      <div class="nav-item" onclick="showPage('risco',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L3 7v10l9 5 9-5V7z"/><polyline points="12 22 12 12"/><path d="M3.3 7l8.7 5 8.7-5"/></svg><span>Gestão de Risco</span></div>
-    </div>
-  </nav>
-  <div class="sb-footer">
-    <div class="user-row">
+    <nav class="site-links">
+      <div class="nav-item active" onclick="showPage('dashboard',this)"><span>Dashboard</span></div>
+      <div class="nav-item" onclick="showPage('carteira',this)"><span>Carteira</span></div>
+      <div class="nav-item" onclick="showPage('performance',this)"><span>Performance</span></div>
+      <div class="nav-item" onclick="showPage('risco',this)"><span>Gestão de Risco</span></div>
+    </nav>
+    <div class="nav-user">
       <div class="user-av">B</div>
       <div>
         <div class="user-name">Bruno</div>
@@ -417,20 +386,22 @@ document.addEventListener('DOMContentLoaded',function(){
       </div>
     </div>
   </div>
-</aside>
+</header>
 
 <div class="main">
-  <header class="topbar">
-    <div class="page-title" id="topbar-title">Dashboard</div>
-    <div class="topbar-right">
+  <section class="hero">
+    <img class="hero-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDcgNjUiIGZpbGw9Im5vbmUiPgogIDxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBmaWxsPSIjZjVmNGYwIiBkPSJNIDIwLjQgMS4wIEwgMjAuOSAyLjggTCAxNy4xIDYuMiBMIDE2LjkgNy44IEwgMTMuMSAxMi4yIEwgMTMuMCAxNS42IEwgMTIuMCAxNi40IEwgMTIuOSAxNy4yIEwgMTMuMSAxOC44IEwgMTUuMiAyMC45IEwgMTYuOCAyMS4xIEwgMTkuNCAyMy4wIEwgMjEuOCAyMi45IEwgMjQuMiAyMC4xIEwgMjUuOCAxOS45IEwgMzAuMiAxNS4xIEwgMzEuOCAxNC45IEwgMzUuMiAxMS4xIEwgMzYuOCAxMC45IEwgMzcuMiAxMC4xIEwgNTAuOSAxMC4yIEwgNTAuOSAxMS44IEwgNDcuOCAxNC45IEwgNDYuMiAxNS4xIEwgNDEuOCAxOS45IEwgNDAuMiAyMC4xIEwgMzYuOCAyMy45IEwgMzUuMCAyNC40IEwgMzUuMiAyNS45IEwgMzYuOCAyNi4xIEwgMzcuMiAyNi45IEwgNDIuOCAyOS4xIEwgNDcuOSAzNC4yIEwgNDguMCAzNi42IEwgNDkuMCAzNy40IEwgNDguOCA0NS45IEwgNDYuMSA0Mi44IEwgNDUuOSA0MS4yIEwgNDMuOCAzOS4xIEwgNDIuMiAzOC45IEwgNDAuOCAzNy4xIEwgMzkuMiAzNi45IEwgMzYuNiAzNS4wIEwgMzQuMiAzNC45IEwgMzMuNiAzNC4wIEwgMzEuMiAzMy45IEwgMzAuNiAzMy4wIEwgMjguMiAzMi45IEwgMjcuNiAzMi4wIEwgMjQuMiAzMy4xIEwgMjEuMSAzNi4yIEwgMjEuMCAzNy42IEwgMjYuMiA0Mi45IEwgMjcuOCA0My4xIEwgMzEuMiA0Ni45IEwgMzIuOCA0Ny4xIEwgMzcuMiA1MS45IEwgMzguOCA1Mi4xIEwgNDMuMiA1Ni45IEwgNDQuOCA1Ny4xIEwgNDguMiA2MC45IEwgNDkuOCA2MS4xIEwgNTEuOSA2My4yIEwgNTEuOCA2My45IEwgMzYuMiA2My45IEwgMzMuOCA2MS4xIEwgMzIuMiA2MC45IEwgMjguOCA1Ny4xIEwgMjcuMiA1Ni45IEwgMjIuOCA1Mi4xIEwgMjEuMiA1MS45IEwgMTYuOCA0Ny4xIEwgMTUuMiA0Ni45IEwgMTEuOCA0My4xIEwgMTAuMiA0Mi45IEwgNS4xIDM3LjggTCA1LjEgMzYuMiBMIDguMiAzMy4xIEwgOS44IDMyLjkgTCAxMy4wIDI5LjQgTCAxMC4yIDI4LjkgTCA5LjYgMjguMCBMIDcuMiAyNy45IEwgNi44IDI3LjEgTCA1LjIgMjYuOSBMIDQuOCAyNi4xIEwgMy4yIDI1LjkgTCAyLjEgMjQuOCBMIDEuOSAyMy4yIEwgMS4wIDIyLjYgTCAxLjEgMjEuMiBMIDIuMCAyMC42IEwgMi4xIDE4LjIgTCAyLjkgMTcuOCBMIDMuMSAxNi4yIEwgMTMuMiA2LjEgTCAxNC44IDUuOSBMIDE3LjIgMy4xIEwgMTguOCAyLjkgWiBNIDg3LjQgMi4wIEwgODguOCAyLjEgTCA5MC4yIDMuOSBMIDkxLjggNC4xIEwgOTUuMiA3LjkgTCA5Ni44IDguMSBMIDEwMi45IDE0LjIgTCAxMDMuMSAxNS44IEwgMTA0LjkgMTcuMiBMIDEwNS4xIDE4LjggTCAxMDUuOSAxOS4yIEwgMTA2LjAgMjMuNiBMIDEwMy44IDI1LjkgTCAxMDIuMiAyNi4xIEwgOTkuNiAyOC4wIEwgOTcuMiAyOC4xIEwgOTYuNiAyOS4wIEwgOTQuMiAyOS4xIEwgOTMuMCAzMC40IEwgOTQuMiAzMS45IEwgOTUuOCAzMi4xIEwgOTkuMiAzNS45IEwgMTAwLjggMzYuMSBMIDEwMC45IDM3LjggTCA5OC44IDM5LjkgTCA5Ny4yIDQwLjEgTCA5My44IDQzLjkgTCA5Mi4yIDQ0LjEgTCA4OC44IDQ3LjkgTCA4Ny4yIDQ4LjEgTCA4NC44IDUwLjkgTCA4My4yIDUxLjEgTCA3OS44IDU0LjkgTCA3OC4yIDU1LjEgTCA3NC44IDU4LjkgTCA3My4yIDU5LjEgTCA2OS44IDYyLjkgTCA2OC4yIDYzLjEgTCA2Ny42IDY0LjAgTCA1NC4yIDYzLjkgTCA1NC4xIDYzLjIgTCA1Ny4yIDYwLjEgTCA1OC44IDU5LjkgTCA2Mi4yIDU2LjEgTCA2My44IDU1LjkgTCA2Ny4yIDUyLjEgTCA2OC44IDUxLjkgTCA3Mi4yIDQ4LjEgTCA3My44IDQ3LjkgTCA3Ny4yIDQ0LjEgTCA3OC44IDQzLjkgTCA4Mi4yIDQwLjEgTCA4My44IDM5LjkgTCA4NS45IDM3LjggTCA4Ni4wIDM2LjQgTCA4NC44IDM1LjEgTCA4My4yIDM0LjkgTCA4MS42IDMzLjAgTCA3Ni40IDMzLjAgTCA3NS44IDMzLjkgTCA3My4yIDM0LjEgTCA3Mi44IDM0LjkgTCA3MS4yIDM1LjEgTCA3MC42IDM2LjAgTCA2OC4yIDM2LjEgTCA2Ni44IDM3LjkgTCA2NS4yIDM4LjEgTCA2MC4xIDQzLjIgTCA1OS45IDQ1LjggTCA1OC4yIDQ1LjkgTCA1OC4wIDM5LjQgTCA1OS4wIDM4LjYgTCA1OS4xIDM1LjIgTCA2MC45IDMzLjggTCA2MS4xIDMyLjIgTCA2NC4yIDI5LjEgTCA2NS44IDI4LjkgTCA2OC40IDI3LjAgTCA3MC44IDI2LjkgTCA3Mi4wIDI1LjQgTCA3MC44IDI0LjEgTCA2OS4yIDIzLjkgTCA2NS44IDIwLjEgTCA2NC4yIDE5LjkgTCA2MC44IDE2LjEgTCA1OS4yIDE1LjkgTCA1NS44IDEyLjEgTCA1NC4yIDExLjkgTCA1NC4xIDExLjIgTCA1NS40IDEwLjAgTCA2Ni44IDEwLjEgTCA2Ny4yIDEwLjkgTCA2OC44IDExLjEgTCA3MC4yIDEyLjkgTCA3MS44IDEzLjEgTCA3NS4yIDE2LjkgTCA3Ni44IDE3LjEgTCA3OS4yIDE5LjkgTCA4MC44IDIwLjEgTCA4My4yIDIyLjkgTCA4Ny42IDIzLjAgTCA4OC4yIDIyLjEgTCA5MC42IDIyLjAgTCA5MS4yIDIxLjEgTCA5Mi44IDIwLjkgTCA5NC45IDE4LjggTCA5NS4wIDE0LjQgTCA5NC4xIDEzLjggTCA5My45IDExLjIgTCA5Mi4xIDkuOCBMIDkxLjkgOC4yIEwgOTAuMSA2LjggTCA4OS45IDUuMiBMIDg3LjEgMi44IFoiIC8+Cjwvc3ZnPgo=" alt="">
+    <div class="hero-in">
+      <div class="hero-eyebrow">Núcleo de Finanças · Insper</div>
+      <h1 class="page-title" id="topbar-title">Dashboard</h1>
       <span class="topbar-date" id="topbar-date"></span>
     </div>
-  </header>
+  </section>
   <main class="content" id="main-content">
 
     <!-- DASHBOARD -->
     <div id="page-dashboard" class="page active">
-      <div class="kpi-grid" id="kpi-grid">
+      <div class="kpi-grid band" id="kpi-grid">
         <div class="kpi-card"><div class="kpi-label">Cota atual</div><div class="kpi-val" style="color:var(--g300)">...</div><div class="kpi-sub">carregando</div></div>
         <div class="kpi-card"><div class="kpi-label">Retorno mês</div><div class="kpi-val" style="color:var(--g300)">...</div><div class="kpi-sub">carregando</div></div>
         <div class="kpi-card"><div class="kpi-label">Retorno acumulado</div><div class="kpi-val" style="color:var(--g300)">...</div><div class="kpi-sub">carregando</div></div>
@@ -441,10 +412,10 @@ document.addEventListener('DOMContentLoaded',function(){
       <div class="grid-2">
         <div class="card" style="margin-bottom:0;display:flex;flex-direction:column">
           <div class="card-hdr"><div class="card-title">Posições ativas</div><button class="btn btn-secondary btn-sm" onclick="showPage('carteira',null)">Ver tudo</button></div>
-          <div style="flex:1;display:flex"><table style="height:100%"><thead><tr><th>Ativo</th><th>Tipo</th><th style="text-align:right">Peso</th></tr></thead><tbody id="dash-posicoes"></tbody></table></div>
+          <div style="flex:1;display:flex"><table style="height:100%"><thead><tr><th>Ativo</th><th>Tipo</th><th class="num">Peso</th></tr></thead><tbody id="dash-posicoes"></tbody></table></div>
         </div>
         <div>
-          <div class="card" style="margin-bottom:14px">
+          <div class="card">
             <div class="card-hdr"><div class="card-title">Derivativos ativos</div></div>
             <div class="deriv-row"><div><div class="deriv-name">EUR/BRL</div><div class="deriv-meta">Entrada 24/04/2026 · realização parcial 06/10 @ 5,5885 (+0,19% PL)</div></div><div class="deriv-right"><span class="pill pill-red">Vendido</span><div class="deriv-notional">4,0%</div></div></div>
             <div class="deriv-row"><div><div class="deriv-name">MXN/CAD</div><div class="deriv-meta">Entrada 27/04/2026</div></div><div class="deriv-right"><span class="pill pill-green">Comprado</span><div class="deriv-notional">3,0%</div></div></div>
@@ -468,74 +439,74 @@ document.addEventListener('DOMContentLoaded',function(){
 
     <!-- CARTEIRA -->
     <div id="page-carteira" class="page">
-      <div class="sec-title">Carteira atual — nov/26<span style="font-family:var(--body);font-size:11px;color:var(--g400);font-weight:400">Rebalance: 27/11/2026</span></div>
+      <div class="sec-title">Carteira atual — nov/26<span>Rebalance: 27/11/2026</span></div>
       <!-- Alertas de desvio -->
-      <div id="cart-alertas" style="margin-bottom:12px"></div>
+      <div id="cart-alertas" style="margin-bottom:var(--s4)"></div>
 
       <div class="card"><div class="card-hdr">
         <div class="card-title">Posições (100% do PL)</div>
-        <div style="display:flex;align-items:center;gap:6px">
-          <span style="font-size:11px;color:var(--g400)">Peso meta → real</span>
-          <button class="btn btn-secondary btn-sm" onclick="loadPesosReais()">↻ Atualizar pesos</button>
+        <div style="display:flex;align-items:center;gap:var(--s3)">
+          <span style="font-size:13px;color:var(--ink-3)">Peso meta → real</span>
+          <button class="btn btn-secondary btn-sm" onclick="loadPesosReais()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Atualizar pesos</button>
         </div>
       </div>
         <!-- Resumo por classe e caixa -->
-        <div id="cart-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:14px"></div>
+        <div id="cart-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));column-gap:var(--s5);margin-bottom:var(--s6)"></div>
 
         <!-- Banner alertas drift -->
         <div class="drift-banner" id="drift-banner">
-          <span style="font-size:18px;flex-shrink:0">⚠️</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--warn)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
           <div>
-            <div style="font-family:var(--serif);font-size:13px;font-weight:700;color:var(--amber);margin-bottom:4px">Desvio significativo detectado</div>
-            <div id="drift-banner-text" style="font-size:12px;color:#92400e;line-height:1.6"></div>
+            <div style="font-size:14px;font-weight:600;color:var(--warn);margin-bottom:var(--s1)">Desvio significativo detectado</div>
+            <div id="drift-banner-text" style="font-size:13px;color:var(--warn);line-height:1.6"></div>
           </div>
         </div>
-        <table><thead><tr>
+        <div class="table-wrap"><table><thead><tr>
           <th>Ativo</th><th>Tipo</th><th>Bloomberg</th>
-          <th style="min-width:70px">Meta</th>
-          <th style="min-width:70px">Real</th>
-          <th style="min-width:70px">Desvio</th>
+          <th class="num" style="min-width:72px">Meta</th>
+          <th class="num" style="min-width:72px">Real</th>
+          <th class="num" style="min-width:72px">Desvio</th>
           <th style="text-align:center;min-width:60px">Sinal</th>
           <th>Status</th>
         </tr></thead>
-        <tbody id="tbody-carteira"></tbody></table>
+        <tbody id="tbody-carteira"></tbody></table></div>
       </div>
       <div class="card"><div class="card-hdr"><div class="card-title">Derivativos — exposição nocional</div></div>
-        <table><thead><tr><th>Instrumento</th><th>Direção</th><th>Notional</th><th>Entrada</th><th>Bloomberg</th></tr></thead>
+        <div class="table-wrap"><table><thead><tr><th>Instrumento</th><th>Direção</th><th>Notional</th><th>Entrada</th><th>Bloomberg</th></tr></thead>
         <tbody>
-          <tr><td style="font-family:var(--serif);font-weight:700">EUR/BRL</td><td><span class="pill pill-red">Vendido</span></td><td style="font-family:var(--serif);font-weight:700">4,0%</td><td>24/04/2026</td><td style="color:var(--g400)">EUR BRL Curncy · Entrada 5,8660 · realização parcial 06/10 @ 5,5885 (4% → fechado, P&amp;L +R$22.142 / +0,19% PL) · 4% residual ativo</td></tr>
-          <tr><td style="font-family:var(--serif);font-weight:700">MXN/CAD</td><td><span class="pill pill-green">Comprado</span></td><td style="font-family:var(--serif);font-weight:700">3,0%</td><td>27/04/2026</td><td style="color:var(--g400)">MXN CAD Curncy</td></tr>
+          <tr><td style="font-weight:600">EUR/BRL</td><td><span class="pill pill-red">Vendido</span></td><td style="font-weight:600">4,0%</td><td style="white-space:nowrap">24/04/2026</td><td style="color:var(--ink-3);font-size:13px;min-width:260px;line-height:1.5">EUR BRL Curncy · Entrada 5,8660 · realização parcial 06/10 @ 5,5885 (4% → fechado, P&amp;L +R$22.142 / +0,19% PL) · 4% residual ativo</td></tr>
+          <tr><td style="font-weight:600">MXN/CAD</td><td><span class="pill pill-green">Comprado</span></td><td style="font-weight:600">3,0%</td><td style="white-space:nowrap">27/04/2026</td><td style="color:var(--ink-3);font-size:13px;min-width:260px;line-height:1.5">MXN CAD Curncy</td></tr>
             <tr>
-              <td style="font-family:var(--serif);font-weight:700">USD/BRL Long</td>
+              <td style="font-weight:600">USD/BRL Long</td>
               <td><span class="pill pill-green">Comprado</span></td>
-              <td style="font-family:var(--serif);font-weight:700">20,0%</td>
-              <td>26/10/2026</td>
-              <td style="color:var(--g400)">Entrada 5,4100 · hedge pós-eleição Lula · posição aberta</td>
+              <td style="font-weight:600">20,0%</td>
+              <td style="white-space:nowrap">26/10/2026</td>
+              <td style="color:var(--ink-3);font-size:13px;min-width:260px;line-height:1.5">Entrada 5,4100 · hedge pós-eleição Lula · posição aberta</td>
             </tr>
             <tr>
-              <td style="font-family:var(--serif);font-weight:700">5s10s IRS Steepener</td>
+              <td style="font-weight:600">5s10s IRS Steepener</td>
               <td><span class="pill pill-green">Steepener</span></td>
-              <td style="font-family:var(--serif);font-weight:700">12,6% margem</td>
-              <td>16/09/2026 · 6 meses</td>
-              <td style="color:var(--g400)">Rec 5Y USD 9,5M @ 4,79% / Pag 10Y USD 5M @ 4,94% · spread 15→35bps · DV01 USD 4.250/bp · stop 5bps</td>
+              <td style="font-weight:600">12,6% margem</td>
+              <td style="white-space:nowrap">16/09/2026 · 6 meses</td>
+              <td style="color:var(--ink-3);font-size:13px;min-width:260px;line-height:1.5">Rec 5Y USD 9,5M @ 4,79% / Pag 10Y USD 5M @ 4,94% · spread 15→35bps · DV01 USD 4.250/bp · stop 5bps</td>
             </tr>
             <tr>
-              <td style="font-family:var(--serif);font-weight:700">IBOVL210/220 Bull Spread</td>
+              <td style="font-weight:600">IBOVL210/220 Bull Spread</td>
               <td><span class="pill pill-green">Spread de Compra</span></td>
-              <td style="font-family:var(--serif);font-weight:700">0,36% prêmio</td>
-              <td>02/10/2026 · venc. dez/26</td>
-              <td style="color:var(--g400)">C 2000 IBOVL210 @ 3830 / V 2000 IBOVL220 @ 1735 · custo liq R$41.900 · max gain R$158.100 (1,35% PL) · BE IBOV 212.095 · risco eleitoral</td>
+              <td style="font-weight:600">0,36% prêmio</td>
+              <td style="white-space:nowrap">02/10/2026 · venc. dez/26</td>
+              <td style="color:var(--ink-3);font-size:13px;min-width:260px;line-height:1.5">C 2000 IBOVL210 @ 3830 / V 2000 IBOVL220 @ 1735 · custo liq R$41.900 · max gain R$158.100 (1,35% PL) · BE IBOV 212.095 · risco eleitoral</td>
             </tr>
             <tr>
-              <td style="font-family:var(--serif);font-weight:700">Long SONIA 3M U27 (SO3U27)</td>
+              <td style="font-weight:600">Long SONIA 3M U27 (SO3U27)</td>
               <td><span class="pill pill-green">Comprado</span></td>
-              <td style="font-family:var(--serif);font-weight:700">+0,97% / −0,98%</td>
-              <td>10/11/2026 · 9 meses</td>
-              <td style="color:var(--g400)">Buy 30 contratos @ 95,190 (4,81%) · £30M nocional · £750/bp · target 4,60% (−21bps, +£15.750) · stop 5,00% (+19bps, −£14.250) · ICE Futures Europe</td>
+              <td style="font-weight:600">+0,97% / −0,98%</td>
+              <td style="white-space:nowrap">10/11/2026 · 9 meses</td>
+              <td style="color:var(--ink-3);font-size:13px;min-width:260px;line-height:1.5">Buy 30 contratos @ 95,190 (4,81%) · £30M nocional · £750/bp · target 4,60% (−21bps, +£15.750) · stop 5,00% (+19bps, −£14.250) · ICE Futures Europe</td>
             </tr>
 
 
-        </tbody></table>
+        </tbody></table></div>
       </div>
     </div>
 
@@ -544,51 +515,51 @@ document.addEventListener('DOMContentLoaded',function(){
       <div class="sec-title">Performance do fundo</div>
       <div class="card">
         <div class="card-hdr"><div class="card-title">Retorno acumulado — Prospecta FIM vs CDI</div></div>
-        <canvas id="chart-retorno" height="90"></canvas>
+        <div class="chart-box lg"><canvas id="chart-retorno"></canvas></div>
       </div>
       <div class="grid-2">
         <div class="card" style="margin-bottom:0">
           <div class="card-hdr"><div class="card-title">Drawdown histórico</div></div>
-          <canvas id="chart-dd" height="120"></canvas>
+          <div class="chart-box"><canvas id="chart-dd"></canvas></div>
         </div>
         <div class="card" style="margin-bottom:0">
           <div class="card-hdr"><div class="card-title">Retornos mensais</div></div>
-          <canvas id="chart-mensal" height="120"></canvas>
+          <div class="chart-box"><canvas id="chart-mensal"></canvas></div>
         </div>
       </div>
       <!-- Painel de atribuição por mês (aparece ao clicar no gráfico) -->
       <div id="atrib-panel" class="atrib-panel" style="display:none">
-        <div class="card">
+        <div class="card" style="margin-bottom:0">
           <div class="card-hdr">
-            <div style="display:flex;align-items:center;gap:8px">
-              <button class="btn btn-secondary btn-sm" id="atrib-prev" onclick="navAtribuicao(-1)">← Anterior</button>
+            <div style="display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap">
+              <button class="btn btn-secondary btn-sm" id="atrib-prev" onclick="navAtribuicao(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Anterior</button>
               <div class="card-title" id="atrib-title">Atribuição — mês</div>
-              <button class="btn btn-secondary btn-sm" id="atrib-next" onclick="navAtribuicao(+1)">Próximo →</button>
+              <button class="btn btn-secondary btn-sm" id="atrib-next" onclick="navAtribuicao(+1)">Próximo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
             </div>
-            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('atrib-panel').style.display='none'">✕ Fechar</button>
+            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('atrib-panel').style.display='none'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>Fechar</button>
           </div>
           <!-- Header colunas -->
           <div class="atrib-header">
-            <span class="atrib-ativo" style="font-family:var(--body);font-size:10px;color:var(--g400);font-weight:600;text-transform:uppercase;letter-spacing:.06em">Ativo</span>
-            <span class="atrib-peso" style="font-size:10px;color:var(--g400);font-weight:600;text-transform:uppercase;letter-spacing:.06em">Peso</span>
-            <span style="flex:1;font-size:10px;color:var(--g400);font-weight:600;text-transform:uppercase;letter-spacing:.06em;text-align:center">Variação no mês</span>
-            <span class="atrib-var" style="font-size:10px;color:var(--g400);font-weight:600;text-transform:uppercase;letter-spacing:.06em">Var.</span>
-            <span class="atrib-contrib" style="font-size:10px;color:var(--g400);font-weight:600;text-transform:uppercase;letter-spacing:.06em">Contrib.</span>
+            <span class="atrib-ativo">Ativo</span>
+            <span class="atrib-peso">Peso</span>
+            <span style="flex:1;text-align:center">Variação no mês</span>
+            <span class="atrib-var">Var.</span>
+            <span class="atrib-contrib">Contrib.</span>
           </div>
           <div id="atrib-body"></div>
           <div id="atrib-total" class="atrib-total-row"></div>
         </div>
       </div>
 
-      <div class="card" style="margin-top:14px">
+      <div class="card" style="margin-top:var(--s5)">
         <div class="card-hdr"><div class="card-title">Métricas de risco</div></div>
-        <div class="grid-3" style="gap:10px">
-          <div style="text-align:center;padding:12px"><div style="font-size:10px;color:var(--g400);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Sharpe</div><div style="font-family:var(--serif);font-size:22px;font-weight:700;color:var(--red)">−0,31</div></div>
-          <div style="text-align:center;padding:12px"><div style="font-size:10px;color:var(--g400);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">VaR 95% (1d)</div><div style="font-family:var(--serif);font-size:22px;font-weight:700">−0,73%</div></div>
-          <div style="text-align:center;padding:12px"><div style="font-size:10px;color:var(--g400);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Alpha acum.</div><div style="font-family:var(--serif);font-size:22px;font-weight:700;color:var(--red)">−2,52%</div></div>
-          <div style="text-align:center;padding:12px"><div style="font-size:10px;color:var(--g400);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Sortino</div><div style="font-family:var(--serif);font-size:22px;font-weight:700;color:var(--red)">−0,37</div></div>
-          <div style="text-align:center;padding:12px"><div style="font-size:10px;color:var(--g400);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Vol anual.</div><div style="font-family:var(--serif);font-size:22px;font-weight:700">7,60%</div></div>
-          <div style="text-align:center;padding:12px"><div style="font-size:10px;color:var(--g400);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">CDI acum.</div><div style="font-family:var(--serif);font-size:22px;font-weight:700">16,06%</div></div>
+        <div class="grid-3">
+          <div class="metric"><div class="metric-label">Sharpe</div><div class="metric-val" style="color:var(--neg)">−0,31</div></div>
+          <div class="metric"><div class="metric-label">VaR 95% (1d)</div><div class="metric-val">−0,73%</div></div>
+          <div class="metric"><div class="metric-label">Alpha acum.</div><div class="metric-val" style="color:var(--neg)">−2,52%</div></div>
+          <div class="metric"><div class="metric-label">Sortino</div><div class="metric-val" style="color:var(--neg)">−0,37</div></div>
+          <div class="metric"><div class="metric-label">Vol anual.</div><div class="metric-val">7,60%</div></div>
+          <div class="metric"><div class="metric-label">CDI acum.</div><div class="metric-val">16,06%</div></div>
         </div>
       </div>
     </div>
@@ -598,35 +569,35 @@ document.addEventListener('DOMContentLoaded',function(){
       <div class="sec-title">Gestão de Risco — Framework Legacy Capital</div>
 
       <!-- VaR por Área -->
-      <div class="grid-2" style="margin-bottom:16px">
+      <div class="grid-2" style="margin-bottom:var(--s5)">
         <div>
-          <div style="font-family:var(--serif);font-size:13px;font-weight:700;margin-bottom:10px">VaR 95% por Área (estimado)</div>
+          <div class="sub-title">VaR 95% por Área (estimado)</div>
           <div id="var-areas"></div>
-          <div style="margin-top:12px;padding:10px 14px;background:#f8f8f8;border-radius:8px">
-            <div style="font-size:11px;color:var(--g400);margin-bottom:4px">VaR 95% consolidado do fundo</div>
-            <div id="var-total" style="font-family:var(--serif);font-size:22px;font-weight:700;color:var(--red)">—</div>
-            <div style="font-size:10px;color:var(--g400);margin-top:2px">Calculado via volatilidade histórica × peso × z-score 1,645</div>
+          <div class="panel-muted" style="margin-top:var(--s5)">
+            <div style="font-size:13px;font-weight:500;color:var(--ink-3);margin-bottom:var(--s1)">VaR 95% consolidado do fundo</div>
+            <div id="var-total" style="font-size:40px;font-weight:300;letter-spacing:-.015em;color:var(--neg)">—</div>
+            <div style="font-size:12.5px;color:var(--ink-3);margin-top:var(--s1)">Calculado via volatilidade histórica × peso × z-score 1,645</div>
           </div>
         </div>
 
         <!-- Convicção atual por ativo -->
         <div>
-          <div style="font-family:var(--serif);font-size:13px;font-weight:700;margin-bottom:10px">Mapa de Convicção da Carteira</div>
-          <div id="mapa-convicao"></div>
+          <div class="sub-title">Mapa de Convicção da Carteira</div>
+          <div id="mapa-convicao" class="conv-list"></div>
         </div>
       </div>
 
       <!-- Matriz de correlação -->
-      <div class="card" style="margin-bottom:16px">
+      <div class="card">
         <div class="card-hdr">
           <div class="card-title">Correlação entre ativos — risco de concentração oculta</div>
-          <span style="font-size:11px;color:var(--g400)">Baseada em volatilidades estimadas · correlações > 0,7 indicam concentração</span>
+          <span>Baseada em volatilidades estimadas · correlações > 0,7 indicam concentração</span>
         </div>
-        <div id="matriz-corr" style="overflow-x:auto"></div>
+        <div id="matriz-corr" class="table-wrap"></div>
       </div>
 
       <!-- Teoria -->
-      <div style="font-family:var(--serif);font-size:13px;font-weight:700;margin-bottom:12px">O Framework — teoria por trás</div>
+      <div class="sub-title" style="margin-top:var(--s2)">O Framework — teoria por trás</div>
 
       <div class="grid-2">
         <!-- Convicção -->
@@ -634,18 +605,18 @@ document.addEventListener('DOMContentLoaded',function(){
           <div class="framework-num">1 · 2 · 3</div>
           <div class="framework-label">Níveis de Convicção</div>
           <div class="framework-desc">Cada tese recebe um nível de convicção que modula o tamanho da posição. Não é subjetivo — é uma disciplina de sizing que evita posições iguais em teses com qualidades diferentes.</div>
-          <div style="margin-top:14px">
+          <div style="margin-top:var(--s4)">
             <div class="conv-row">
               <span class="conv-badge conv-1">1</span>
-              <div><div style="font-size:12px;font-weight:600">Baixa — ½ do tamanho padrão</div><div style="font-size:11px;color:var(--g400);margin-top:2px">Tese com menos dados ou maior incerteza. Posição pequena permite participar sem risco excessivo.</div></div>
+              <div><div style="font-size:14px;font-weight:600">Baixa — ½ do tamanho padrão</div><div style="font-size:13px;color:var(--ink-3);margin-top:2px;line-height:1.55">Tese com menos dados ou maior incerteza. Posição pequena permite participar sem risco excessivo.</div></div>
             </div>
             <div class="conv-row">
               <span class="conv-badge conv-2">2</span>
-              <div><div style="font-size:12px;font-weight:600">Padrão — tamanho normal</div><div style="font-size:11px;color:var(--g400);margin-top:2px">A maioria das posições fica aqui. Convicção razoável com fundamento macro e técnico alinhados.</div></div>
+              <div><div style="font-size:14px;font-weight:600">Padrão — tamanho normal</div><div style="font-size:13px;color:var(--ink-3);margin-top:2px;line-height:1.55">A maioria das posições fica aqui. Convicção razoável com fundamento macro e técnico alinhados.</div></div>
             </div>
             <div class="conv-row" style="border:none">
               <span class="conv-badge conv-3">3</span>
-              <div><div style="font-size:12px;font-weight:600">Alta — 1,5× o tamanho padrão</div><div style="font-size:11px;color:var(--g400);margin-top:2px">Reservada para assimetrias claras: baixo risco de perda, alto potencial de ganho. "Cheiro de fumaça."</div></div>
+              <div><div style="font-size:14px;font-weight:600">Alta — 1,5× o tamanho padrão</div><div style="font-size:13px;color:var(--ink-3);margin-top:2px;line-height:1.55">Reservada para assimetrias claras: baixo risco de perda, alto potencial de ganho. "Cheiro de fumaça."</div></div>
             </div>
           </div>
         </div>
@@ -655,7 +626,7 @@ document.addEventListener('DOMContentLoaded',function(){
           <div class="framework-num">VaR</div>
           <div class="framework-label">Distribuição por Área</div>
           <div class="framework-desc">A Legacy distribui o orçamento de risco (VaR diário) entre as áreas — igualmente ou ponderado por competência. Isso evita que uma área consuma todo o risco do fundo sem consciência das outras.</div>
-          <div style="margin-top:14px;font-size:12px;color:var(--g600);line-height:1.8">
+          <div style="margin-top:var(--s4);font-size:13.5px;color:var(--ink-2);line-height:1.9">
             <div>① Meta de retorno → vol alvo anual (ex: CDI+5% exige ~8% de vol)</div>
             <div>② Vol anual → VaR diário (÷ √252 × z-score 1,645)</div>
             <div>③ VaR diário → distribuído por área (RF, Equities, FX/Commodities)</div>
@@ -669,7 +640,7 @@ document.addEventListener('DOMContentLoaded',function(){
           <div class="framework-num">10%</div>
           <div class="framework-label">Hard Stop de Drawdown</div>
           <div class="framework-desc">A Legacy tem uma regra simples mas inegociável: qualquer estratégia que atingir ~10% de drawdown é zerada. O gestor volta com metade do limite. A filosofia é manter o gestor "oxigenado" — drawdown tira do jogo mais do que P&L negativo.</div>
-          <div style="margin-top:14px;padding:10px 12px;background:#fee2e2;border-radius:6px;font-size:11px;color:var(--red)">
+          <div style="margin-top:var(--s4);padding:var(--s3) var(--s4);background:var(--neg-bg);border:1px solid #F4CFCB;border-radius:var(--r-md);font-size:13px;line-height:1.6;color:var(--neg)">
             <strong>Regra:</strong> Bateu o stop → zera tudo → volta com 50% do limite. Sem exceções, salvo eventos extraordinários previamente definidos pelo comitê.
           </div>
         </div>
@@ -679,7 +650,7 @@ document.addEventListener('DOMContentLoaded',function(){
           <div class="framework-num">ρ</div>
           <div class="framework-label">Correlação Agregada</div>
           <div class="framework-desc">O risco mais traiçoeiro é a correlação oculta: posições aparentemente diversificadas que se movem juntas em momentos de stress. REMX, URNM, CPER e IAU podem parecer independentes, mas em risk-off global todos caem ao mesmo tempo.</div>
-          <div style="margin-top:14px;font-size:12px;color:var(--g600);line-height:1.7">
+          <div style="margin-top:var(--s4);font-size:13.5px;color:var(--ink-2);line-height:1.9">
             <div>· Correlação &gt; 0,7 → <span style="color:var(--red)">concentração oculta</span></div>
             <div>· Correlação 0,3–0,7 → <span style="color:var(--amber)">monitorar</span></div>
             <div>· Correlação &lt; 0,3 → <span style="color:var(--green)">diversificado</span></div>
@@ -687,7 +658,7 @@ document.addEventListener('DOMContentLoaded',function(){
         </div>
       </div>
 
-      <div style="margin-top:6px;padding:12px 16px;background:#f8f8f8;border-radius:8px;font-size:11px;color:var(--g400);line-height:1.6">
+      <div class="footnote panel-muted">
         Framework baseado em notas da reunião com Felipe Guerra (CIO) e Roberto Prado (Macro Offshore) da Legacy Capital — Núcleo de Finanças Insper, set/2026.
       </div>
     </div>
@@ -697,6 +668,36 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <!-- MODAIS -->
 <script>
+
+// ── TEMA DOS GRÁFICOS (Chart.js) ──
+// Todas as cores e fontes dos gráficos saem daqui e dos tokens do CSS.
+const CHART_COR = {
+  fundo:'#0A0A0B', fundoFill:'rgba(10,10,11,0.045)', cdi:'#A9AAAE', cdiBarra:'#DEDCD5',
+  pos:'#0A0A0B', neg:'#B8473F', dd:'#A3302A', ddFill:'rgba(163,48,42,0.07)', grade:'#EEEDE8'
+};
+if (window.Chart) {
+  try {
+    const D = Chart.defaults;
+    D.font.family = "'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif";
+    D.font.size = 12;
+    D.color = '#7C7D82';
+    D.borderColor = CHART_COR.grade;
+    D.maintainAspectRatio = false;
+    D.interaction.mode = 'index';
+    D.interaction.intersect = false;
+    D.plugins.legend.align = 'end';
+    Object.assign(D.plugins.legend.labels, {usePointStyle:true, pointStyle:'circle', boxWidth:7, boxHeight:7, padding:16, color:'#4A4B50'});
+    Object.assign(D.plugins.tooltip, {backgroundColor:'#0A0A0B', titleColor:'#F5F4F0', bodyColor:'rgba(245,244,240,.8)', footerColor:'rgba(245,244,240,.5)',
+      padding:12, cornerRadius:2, boxPadding:4, usePointStyle:true, titleFont:{weight:'500'}, footerFont:{weight:'400', size:11}});
+    D.scale.grid.color = CHART_COR.grade;
+    D.scale.border.display = false;
+    D.scale.ticks.maxRotation = 0;
+    D.scale.ticks.autoSkipPadding = 16;
+    D.scale.ticks.padding = 8;
+    D.elements.line.borderCapStyle = 'round';
+    D.elements.point.hoverRadius = 4;
+  } catch (e) { console.warn('Tema dos gráficos', e); }
+}
 
 // ── API CONFIG ──
 const API_URL = "https://web-production-9a18564a.up.railway.app";
@@ -777,8 +778,8 @@ async function loadFromAPI() {
       ['CDI acumulado', fmtPct(metricas.cdi_acum), false],
       ['% dias positivos', fmtPct(metricas.pct_dias_pos||0), false],
     ].map(([l,v,neg]) =>
-      '<tr><td style="color:var(--g400)">' + l + '</td>' +
-      '<td style="text-align:right;font-family:var(--serif);font-weight:700;color:' +
+      '<tr><td style="color:var(--ink-3);font-size:13px;min-width:260px;line-height:1.5">' + l + '</td>' +
+      '<td style="text-align:right;font-weight:600;color:' +
       (neg?'var(--red)':'var(--black)') + '">' + v + '</td></tr>'
     ).join('');
   }
@@ -867,13 +868,13 @@ function updateChartsFromAPI(cotas, metricas) {
       labels: sampledLabels,
       datasets: [
         {label:'Prospecta FIM', data: sampledCota.map(v=>(v-1)*100),
-         borderColor:'#0a0a0a', borderWidth:2, fill:false, tension:.3, pointRadius:0},
+         borderColor:CHART_COR.fundo, backgroundColor:CHART_COR.fundoFill, borderWidth:2, fill:'origin', tension:.3, pointRadius:0},
         {label:'CDI', data: sampledCDI.map(v=>(v-1)*100),
-         borderColor:'#9a9a9a', borderWidth:1.5, borderDash:[4,3], fill:false, tension:.3, pointRadius:0}
+         borderColor:CHART_COR.cdi, borderWidth:1.5, borderDash:[4,3], fill:false, tension:.3, pointRadius:0}
       ]
-    }, options:{responsive:true, plugins:{legend:{labels:{font:{family:'Lora',size:11}}}},
-      scales:{y:{ticks:{callback:v=>v.toFixed(1)+'%', font:{family:'Lora',size:10}}, grid:{color:'#f0f0f0'}},
-              x:{ticks:{font:{family:'Lora',size:10}, maxTicksLimit:10}, grid:{display:false}}}}});
+    }, options:{responsive:true, plugins:{legend:{labels:{}}},
+      scales:{y:{ticks:{callback:v=>v.toFixed(1)+'%', font:{size:12}}, grid:{color:CHART_COR.grade}},
+              x:{ticks:{font:{size:12}, maxTicksLimit:10}, grid:{display:false}}}}});
   }
 
   // Drawdown
@@ -882,11 +883,11 @@ function updateChartsFromAPI(cotas, metricas) {
     ctxD._chart = new Chart(ctxD, {type:'line', data:{
       labels: sampledLabels,
       datasets: [{label:'Drawdown', data: sampledDD,
-        borderColor:'#9b1c1c', backgroundColor:'rgba(155,28,28,0.08)',
+        borderColor:CHART_COR.dd, backgroundColor:CHART_COR.ddFill,
         borderWidth:1.5, fill:true, tension:.3, pointRadius:0}]
     }, options:{responsive:true, plugins:{legend:{display:false}},
-      scales:{y:{ticks:{callback:v=>v.toFixed(1)+'%', font:{family:'Lora',size:10}}, grid:{color:'#f0f0f0'}},
-              x:{ticks:{font:{family:'Lora',size:10}, maxTicksLimit:10}, grid:{display:false}}}}});
+      scales:{y:{ticks:{callback:v=>v.toFixed(1)+'%', font:{size:12}}, grid:{color:CHART_COR.grade}},
+              x:{ticks:{font:{size:12}, maxTicksLimit:10}, grid:{display:false}}}}});
   }
 
   // Barras mensais
@@ -898,9 +899,9 @@ function updateChartsFromAPI(cotas, metricas) {
       labels: monthlyKeys.map(k => k.substring(0,7)),
       datasets: [
         {label:'Fundo', data: monthlyVals,
-         backgroundColor: monthlyVals.map(v=>v>=0?'rgba(10,10,10,0.8)':'rgba(155,28,28,0.7)'), borderRadius:2},
+         backgroundColor: monthlyVals.map(v=>v>=0?CHART_COR.pos:CHART_COR.neg), borderRadius:0,maxBarThickness:14},
         {label:'CDI',   data: cdiMVals,
-         backgroundColor:'rgba(154,154,154,0.4)', borderRadius:2}
+         backgroundColor:CHART_COR.cdiBarra, borderRadius:0,maxBarThickness:14}
       ]
     }, options:{responsive:true,
       onClick:(evt,els)=>{
@@ -911,11 +912,11 @@ function updateChartsFromAPI(cotas, metricas) {
         }
       },
       plugins:{
-        legend:{labels:{font:{family:'Lora',size:11}}},
+        legend:{labels:{}},
         tooltip:{callbacks:{footer:()=>'Clique para ver atribuição por ativo'}}
       },
-      scales:{y:{ticks:{callback:v=>v.toFixed(1)+'%',font:{family:'Lora',size:10}},grid:{color:'#f0f0f0'}},
-              x:{ticks:{font:{family:'Lora',size:9}}, grid:{display:false}}}}});
+      scales:{y:{ticks:{callback:v=>v.toFixed(1)+'%',font:{size:12}},grid:{color:CHART_COR.grade}},
+              x:{ticks:{font:{size:12}}, grid:{display:false}}}}});
   }
 }
 
@@ -991,23 +992,19 @@ function renderCarteiraSummary() {
   const total = CARTEIRA.reduce((s, a) => s + a.p, 0);
   const caixa = Math.max(0, 1 - total);
 
-  const CLS_ICON = {
-    'RF Brasil':     '🇧🇷',
-    'RF Global':     '🌐',
-    'Ações BR':      '📈',
-    'Ações Globais': '🌎',
-    'Commodities':   '🏅',
-    'Cripto':        '₿',
+  const CLS_COR = {
+    'RF Brasil':'#0A0A0B', 'RF Global':'#6E6F74', 'Ações BR':'#1E6B47',
+    'Ações Globais':'#8DB39C', 'Commodities':'#B08A4A', 'Cripto':'#7D6A8C',
   };
 
   const cards = [...Object.entries(classes), ['Caixa', caixa]];
 
   el.innerHTML = cards.map(([cls, pct]) => {
-    const icon = CLS_ICON[cls] || '💵';
-    const cor = cls === 'Caixa' ? 'var(--g400)' : 'var(--black)';
-    return `<div style="background:#fff;border:1px solid var(--g100);border-radius:8px;padding:10px 12px">
-      <div style="font-size:10px;color:var(--g400);margin-bottom:4px">${icon} ${cls}</div>
-      <div style="font-family:var(--serif);font-size:18px;font-weight:700;color:${cor}">${(pct*100).toFixed(1)}%</div>
+    const cor_cls = CLS_COR[cls] || '#C9C8C2';
+    const cor = cls === 'Caixa' ? 'var(--ink-3)' : 'var(--ink)';
+    return `<div class="cls-card">
+      <div class="cls-name"><span class="cls-dot" style="background:${cor_cls}"></span>${cls}</div>
+      <div class="cls-val" style="color:${cor}">${(pct*100).toFixed(1)}%</div>
     </div>`;
   }).join('');
 }
@@ -1028,7 +1025,7 @@ function calcularSinal(ativo, desvio, pesosReaisData) {
 
   // Drift significativo — verifica se é a favor ou contra a tese
   const ativoData = CARTEIRA.find(a => a.a === ativo);
-  if (!ativoData) return {icon:'⚠', cls:'color:var(--amber)', tip:'Revisar'};
+  if (!ativoData) return {icon:'<span class="sinal-dot" style="background:var(--warn)"></span>', cls:'color:var(--amber)', tip:'Revisar'};
 
   const long = ativoData.long; // true = espera alta
   const subiu = desvio > 0;    // desvio positivo = ativo subiu mais que os outros
@@ -1037,13 +1034,13 @@ function calcularSinal(ativo, desvio, pesosReaisData) {
 
   if (favorTese) {
     return {
-      icon:'🟢',
+      icon:'<span class="sinal-dot" style="background:var(--pos)"></span>',
       cls:'color:var(--green)',
       tip:'Drift intencional — tese funcionando. Deixar correr.'
     };
   } else {
     return {
-      icon:'🔴',
+      icon:'<span class="sinal-dot" style="background:var(--neg)"></span>',
       cls:'color:var(--red)',
       tip:'Drift contra a tese — considerar stop ou redução em comitê.'
     };
@@ -1061,7 +1058,7 @@ function renderCarteira(pesosReais) {
     const sinal  = calcularSinal(a.a, desvio, pr);
 
     const desvioHtml = desvio !== null
-      ? `<span style="font-size:12px;font-weight:600;color:${
+      ? `<span style="font-weight:600;color:${
           alerta
             ? (desvio > 0 ? 'var(--green)' : 'var(--red)')
             : Math.abs(desvio) > 1 ? 'var(--amber)' : 'var(--g400)'
@@ -1069,18 +1066,18 @@ function renderCarteira(pesosReais) {
       : '<span style="color:var(--g300)">—</span>';
 
     const realHtml = real !== null
-      ? `<span style="font-family:var(--serif);font-weight:700;color:var(--black)">${real}%</span>`
+      ? `<span style="font-weight:600;color:var(--black)">${real}%</span>`
       : '<span style="color:var(--g300)">—</span>';
 
-    const sinalHtml = `<span title="${sinal.tip}" style="${sinal.cls};cursor:help;font-size:14px">${sinal.icon}</span>`;
+    const sinalHtml = `<span title="${sinal.tip}" class="sinal" style="${sinal.cls}">${sinal.icon}</span>`;
 
     return `<tr>
-      <td style="font-family:var(--serif);font-weight:700">${a.a}</td>
+      <td style="font-weight:600">${a.a}</td>
       <td><span class="pill pill-white">${a.t}</span></td>
-      <td style="color:var(--g400);font-size:11px">${a.k}</td>
-      <td><span style="font-family:var(--serif);font-weight:700">${meta}%</span></td>
-      <td>${realHtml}</td>
-      <td>${desvioHtml}</td>
+      <td style="color:var(--ink-3);font-size:13px;white-space:nowrap">${a.k}</td>
+      <td class="num"><span style="font-weight:600">${meta}%</span></td>
+      <td class="num">${realHtml}</td>
+      <td class="num">${desvioHtml}</td>
       <td style="text-align:center">${sinalHtml}</td>
       <td><span class="pill pill-green">Ativa</span></td>
     </tr>`;
@@ -1117,7 +1114,7 @@ async function loadPesosReais() {
 
       if (stops.length > 0) {
         html += '<div class="alert-box alert-err" style="margin-bottom:8px">' +
-          '<strong>🔴 Stop sugerido — drift contra a tese:</strong><br>' +
+          '<strong>Stop sugerido — drift contra a tese:</strong><br>' +
           stops.map(a => {
             const dev = (a.desvio*100).toFixed(1);
             return `&nbsp;&nbsp;<strong>${a.ativo}</strong>: meta ${(a.peso_meta*100).toFixed(1)}% → real ${(a.peso_real*100).toFixed(1)}% (${a.desvio>0?'+':''}${dev}pp) — discutir em comitê`;
@@ -1126,7 +1123,7 @@ async function loadPesosReais() {
 
       if (intencionais.length > 0) {
         html += '<div class="alert-box alert-ok" style="margin-bottom:8px">' +
-          '<strong>🟢 Drift intencional — tese funcionando:</strong><br>' +
+          '<strong>Drift intencional — tese funcionando:</strong><br>' +
           intencionais.map(a => {
             const dev = (a.desvio*100).toFixed(1);
             return `&nbsp;&nbsp;<strong>${a.ativo}</strong>: meta ${(a.peso_meta*100).toFixed(1)}% → real ${(a.peso_real*100).toFixed(1)}% (${a.desvio>0?'+':''}${dev}pp) — deixar correr`;
@@ -1135,7 +1132,7 @@ async function loadPesosReais() {
 
       alertasEl.innerHTML = html;
     } else {
-      alertasEl.innerHTML = '<div class="alert-box alert-ok" style="margin-bottom:8px">✓ Todos os pesos dentro da banda de tolerância (±3pp)</div>';
+      alertasEl.innerHTML = '<div class="alert-box alert-ok" style="margin-bottom:8px">Todos os pesos dentro da banda de tolerância (±3pp)</div>';
     }
 
   } catch(e) {
@@ -1156,9 +1153,9 @@ function initCharts(){
   MONTHLY_CDI.forEach(r=>{ca*=(1+r/100);cd.push(+((ca-1)*100).toFixed(4));});
   const labels2=["mar/25",...MONTHLY_LABELS];
   ctxR._chart=new Chart(ctxR,{type:'line',data:{labels:labels2,datasets:[
-    {label:'Prospecta FIM',data:fd,borderColor:'#0a0a0a',borderWidth:2,fill:false,tension:.3,pointRadius:2},
-    {label:'CDI',data:cd,borderColor:'#9a9a9a',borderWidth:1.5,borderDash:[4,3],fill:false,tension:.3,pointRadius:0}
-  ]},options:{responsive:true,plugins:{legend:{labels:{font:{family:'Lora',size:11}}}},scales:{y:{ticks:{callback:v=>v.toFixed(1)+'%',font:{family:'Lora',size:10}},grid:{color:'#f0f0f0'}},x:{ticks:{font:{family:'Lora',size:10}},grid:{display:false}}}}});
+    {label:'Prospecta FIM',data:fd,borderColor:CHART_COR.fundo,backgroundColor:CHART_COR.fundoFill,borderWidth:2,fill:'origin',tension:.3,pointRadius:2},
+    {label:'CDI',data:cd,borderColor:CHART_COR.cdi,borderWidth:1.5,borderDash:[4,3],fill:false,tension:.3,pointRadius:0}
+  ]},options:{responsive:true,plugins:{legend:{labels:{}}},scales:{y:{ticks:{callback:v=>v.toFixed(1)+'%',font:{size:12}},grid:{color:CHART_COR.grade}},x:{ticks:{font:{size:12}},grid:{display:false}}}}});
 
   // Drawdown
   const ctxD=document.getElementById('chart-dd');
@@ -1167,16 +1164,16 @@ function initCharts(){
   let peak=1,cotaAcum=1;
   const ddData=[];
   MONTHLY_FUND.forEach(r=>{cotaAcum*=(1+r/100);if(cotaAcum>peak)peak=cotaAcum;ddData.push(+((cotaAcum/peak-1)*100).toFixed(2));});
-  ctxD._chart=new Chart(ctxD,{type:'line',data:{labels:MONTHLY_LABELS,datasets:[{label:'Drawdown',data:ddData,borderColor:'#9b1c1c',backgroundColor:'rgba(155,28,28,0.08)',borderWidth:1.5,fill:true,tension:.3,pointRadius:2}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>v.toFixed(1)+'%',font:{family:'Lora',size:10}},grid:{color:'#f0f0f0'}},x:{ticks:{font:{family:'Lora',size:10}},grid:{display:false}}}}});
+  ctxD._chart=new Chart(ctxD,{type:'line',data:{labels:MONTHLY_LABELS,datasets:[{label:'Drawdown',data:ddData,borderColor:CHART_COR.dd,backgroundColor:CHART_COR.ddFill,borderWidth:1.5,fill:true,tension:.3,pointRadius:2}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>v.toFixed(1)+'%',font:{size:12}},grid:{color:CHART_COR.grade}},x:{ticks:{font:{size:12}},grid:{display:false}}}}});
 
   // Barras mensais
   const ctxM=document.getElementById('chart-mensal');
   if(!ctxM) return;
   if(ctxM._chart) ctxM._chart.destroy();
   ctxM._chart=new Chart(ctxM,{type:'bar',data:{labels:MONTHLY_LABELS,datasets:[
-    {label:'Fundo',data:MONTHLY_FUND,backgroundColor:MONTHLY_FUND.map(v=>v>=0?'rgba(10,10,10,0.8)':'rgba(155,28,28,0.7)'),borderRadius:2},
-    {label:'CDI',data:MONTHLY_CDI,backgroundColor:'rgba(154,154,154,0.4)',borderRadius:2}
-  ]},options:{responsive:true,plugins:{legend:{labels:{font:{family:'Lora',size:11}}}},scales:{y:{ticks:{callback:v=>v.toFixed(1)+'%',font:{family:'Lora',size:10}},grid:{color:'#f0f0f0'}},x:{ticks:{font:{family:'Lora',size:9}},grid:{display:false}}}}});
+    {label:'Fundo',data:MONTHLY_FUND,backgroundColor:MONTHLY_FUND.map(v=>v>=0?CHART_COR.pos:CHART_COR.neg),borderRadius:0,maxBarThickness:14},
+    {label:'CDI',data:MONTHLY_CDI,backgroundColor:CHART_COR.cdiBarra,borderRadius:0,maxBarThickness:14}
+  ]},options:{responsive:true,plugins:{legend:{labels:{}}},scales:{y:{ticks:{callback:v=>v.toFixed(1)+'%',font:{size:12}},grid:{color:CHART_COR.grade}},x:{ticks:{font:{size:12}},grid:{display:false}}}}});
 }
 
 // ── POSIÇÕES ATIVAS (Dashboard) ──
@@ -1186,9 +1183,9 @@ function renderDashPosicoes(){
   if(!el) return;
   const fmt=v=>(v*100).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
   const rows=[...CARTEIRA].sort((a,b)=>b.p-a.p).map(c=>
-    `<tr><td style="font-family:var(--serif);font-weight:700">${c.a}</td><td><span class="pill pill-white">${c.t}</span></td><td style="text-align:right">${fmt(c.p)}</td></tr>`);
+    `<tr><td style="font-weight:600">${c.a}</td><td><span class="pill pill-white">${c.t}</span></td><td class="num">${fmt(c.p)}</td></tr>`);
   const total=CARTEIRA.reduce((x,c)=>x+c.p,0);
-  rows.push(`<tr><td colspan="2" style="font-weight:700">Total · ${CARTEIRA.length} ativos</td><td style="text-align:right;font-weight:700">${fmt(total)}</td></tr>`);
+  rows.push(`<tr class="tbl-total"><td colspan="2">Total · ${CARTEIRA.length} ativos</td><td class="num">${fmt(total)}</td></tr>`);
   el.innerHTML=rows.join('');
 }
 
@@ -1208,7 +1205,7 @@ async function loadAtribuicao(mes) {
   const title = document.getElementById('atrib-title');
 
   panel.style.display = 'block';
-  body.innerHTML = '<div style="padding:16px;text-align:center;color:var(--g400);font-size:12px">Buscando dados...</div>';
+  body.innerHTML = '<div style="padding:var(--s5);text-align:center;color:var(--ink-3);font-size:13px">Buscando dados...</div>';
   panel.scrollIntoView({behavior:'smooth', block:'nearest'});
 
   const label = MESES_LABELS[mes] || mes;
@@ -1218,7 +1215,7 @@ async function loadAtribuicao(mes) {
   try {
     const data = await apiFetch('/api/atribuicao?mes=' + mes);
     if (!data || !data.ativos) {
-      body.innerHTML = '<div style="padding:16px;text-align:center;color:var(--g400);font-size:12px">Sem dados para este mês.</div>';
+      body.innerHTML = '<div style="padding:var(--s5);text-align:center;color:var(--ink-3);font-size:13px">Sem dados para este mês.</div>';
       return;
     }
 
@@ -1230,7 +1227,7 @@ async function loadAtribuicao(mes) {
         return `<div class="atrib-bar-row">
           <span class="atrib-ativo">${a.ativo}</span>
           <span class="atrib-peso">${(a.peso*100).toFixed(1)}%</span>
-          <span style="flex:1;font-size:11px;color:var(--g400);text-align:center">sem preços</span>
+          <span style="flex:1;font-size:12.5px;color:var(--ink-3);text-align:center">sem preços</span>
           <span class="atrib-var" style="color:var(--g400)">—</span>
           <span class="atrib-contrib" style="color:var(--g400)">—</span>
         </div>`;
@@ -1240,7 +1237,7 @@ async function loadAtribuicao(mes) {
       const varMes  = a.var_mes || 0;
       const pct     = Math.abs(contrib) / maxAbsContrib * 100;
       const isPos   = contrib >= 0;
-      const barColor = isPos ? 'rgba(21,128,61,0.7)' : 'rgba(155,28,28,0.7)';
+      const barColor = isPos ? 'var(--pos)' : 'var(--neg)';
       const barLeft  = isPos ? '50%' : (50 - pct/2) + '%';
       const barWidth = (pct/2) + '%';
 
@@ -1248,7 +1245,7 @@ async function loadAtribuicao(mes) {
         <span class="atrib-ativo">${a.ativo}</span>
         <span class="atrib-peso">${(a.peso*100).toFixed(1)}%</span>
         <div class="atrib-bar-wrap">
-          <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:1px;height:14px;background:var(--g300)"></div>
+          <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:1px;height:14px;background:var(--ink-4);z-index:1"></div>
           <div class="atrib-bar-fill" style="left:${barLeft};width:${barWidth};background:${barColor}"></div>
         </div>
         <span class="atrib-var" style="color:${isPos?'var(--green)':'var(--red)'}">${(varMes*100).toFixed(2)}%</span>
@@ -1259,14 +1256,14 @@ async function loadAtribuicao(mes) {
     // Total
     const retMes = data.retorno_mes || 0;
     total.innerHTML = `
-      <span class="atrib-ativo" style="font-family:var(--serif);font-size:13px">Total do mês</span>
+      <span class="atrib-ativo">Total do mês</span>
       <span class="atrib-peso"></span>
       <span style="flex:1"></span>
       <span class="atrib-var"></span>
-      <span class="atrib-contrib" style="font-family:var(--serif);font-size:15px;font-weight:700;color:${retMes>=0?'var(--green)':'var(--red)'}">${retMes>=0?'+':''}${(retMes*100).toFixed(3)}%</span>`;
+      <span class="atrib-contrib" style="font-size:16px;font-weight:600;color:${retMes>=0?'var(--green)':'var(--red)'}">${retMes>=0?'+':''}${(retMes*100).toFixed(3)}%</span>`;
 
   } catch(e) {
-    body.innerHTML = '<div style="padding:16px;text-align:center;color:var(--red);font-size:12px">Erro ao buscar atribuição: ' + e.message + '</div>';
+    body.innerHTML = '<div style="padding:var(--s5);text-align:center;color:var(--neg);font-size:13px">Erro ao buscar atribuição: ' + e.message + '</div>';
   } finally {
     // Atualiza estado dos botões de navegação
     const idx = MESES_DISPONIVEIS.indexOf(mes);
@@ -1295,12 +1292,12 @@ function navAtribuicao(delta){
 
 // ── GESTÃO DE RISCO — Framework Legacy ──
 const AREA_PM={
-  'RF Brasil':    {pm:'Ishimura',cor:'#0A0A0A'},
-  'RF Global':    {pm:'Ishimura',cor:'#3A3A3A'},
-  'Ações BR':     {pm:'Bruno',   cor:'#1E3A8A'},
-  'Ações Globais':{pm:'Bruno',   cor:'#2563EB'},
-  'Commodities':  {pm:'Henrique',cor:'#92400E'},
-  'Cripto':       {pm:'Henrique',cor:'#C9A84C'},
+  'RF Brasil':    {pm:'Ishimura',cor:'#0A0A0B'},
+  'RF Global':    {pm:'Ishimura',cor:'#6E6F74'},
+  'Ações BR':     {pm:'Bruno',   cor:'#1E6B47'},
+  'Ações Globais':{pm:'Bruno',   cor:'#8DB39C'},
+  'Commodities':  {pm:'Henrique',cor:'#B08A4A'},
+  'Cripto':       {pm:'Henrique',cor:'#7D6A8C'},
 };
 const CORR={
   'RF Brasil':    {'RF Brasil':1.0,'RF Global':0.3,'Ações BR':0.2,'Ações Globais':0.1,'Commodities':0.1,'Cripto':0.0},
@@ -1328,7 +1325,7 @@ function calcularVaRArea(){
     const pm=AREA_PM[nome]||{pm:'—',cor:'#999'};
     const varPct=(dados.var_contrib*100).toFixed(3);
     const w=maxV>0?(dados.var_contrib/maxV*100).toFixed(0):0;
-    return`<div class="var-area-card"><div class="var-area-title"><span>${nome} <span style="font-size:10px;color:var(--g400);font-weight:400">· ${pm.pm}</span></span><span style="font-family:var(--serif);font-size:15px;color:var(--red)">−${varPct}%</span></div><div style="font-size:10px;color:var(--g400);margin-bottom:4px">Peso ${(dados.peso*100).toFixed(1)}%</div><div class="var-bar"><div class="var-bar-fill" style="width:${w}%;background:${pm.cor}"></div></div></div>`;
+    return`<div class="var-area-card"><div class="var-area-title"><span>${nome} <span style="font-size:13px;color:var(--ink-3);font-weight:400">· ${pm.pm}</span></span><span style="color:var(--neg)">−${varPct}%</span></div><div style="font-size:12.5px;color:var(--ink-3)">Peso ${(dados.peso*100).toFixed(1)}%</div><div class="var-bar"><div class="var-bar-fill" style="width:${w}%;background:${pm.cor}"></div></div></div>`;
   }).join('');
   const elT=document.getElementById('var-total');
   if(elT)elT.textContent='−'+(var_total*100).toFixed(3)+'%';
@@ -1340,7 +1337,7 @@ function renderMapaConvicao(){
   const lbl={1:'Baixa',2:'Padrão',3:'Alta'};
   el.innerHTML=[...CARTEIRA].sort((a,b)=>(b.convicao||2)-(a.convicao||2)).map(a=>{
     const c=a.convicao||2;
-    return`<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--g100)"><span class="conv-badge conv-${c}">${c}</span><div style="flex:1"><div style="font-size:12px;font-weight:600;font-family:var(--serif)">${a.a}</div><div style="font-size:10px;color:var(--g400)">${a.cls} · vol ~${((a.vol_anual||0.10)*100).toFixed(0)}%/ano</div></div><div style="text-align:right"><div style="font-size:11px;font-weight:600">${(a.p*100).toFixed(1)}%</div><div style="font-size:10px;color:var(--g400)">${lbl[c]}</div></div></div>`;
+    return`<div class="conv-item"><span class="conv-badge conv-${c}">${c}</span><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">${a.a}</div><div style="font-size:12.5px;color:var(--ink-3)">${a.cls} · vol ~${((a.vol_anual||0.10)*100).toFixed(0)}%/ano</div></div><div style="text-align:right"><div style="font-size:14px;font-weight:600">${(a.p*100).toFixed(1)}%</div><div style="font-size:12.5px;color:var(--ink-3)">${lbl[c]}</div></div></div>`;
   }).join('');
 }
 
@@ -1350,23 +1347,23 @@ function renderMatrizCorr(){
   const classes=Object.keys(CORR);
   const pesosCls={};
   CARTEIRA.forEach(a=>{ pesosCls[a.cls]=(pesosCls[a.cls]||0)+a.p; });
-  const corrColor=v=>v>=0.7?'#fee2e2':v>=0.3?'#fffbeb':'#f0fdf4';
+  const corrColor=v=>v>=0.7?'var(--neg-bg)':v>=0.3?'var(--warn-bg)':'var(--pos-bg)';
   const corrText=v=>v>=0.7?'var(--red)':v>=0.3?'var(--amber)':'var(--green)';
   const short={'RF Brasil':'RF BR','RF Global':'RF GL','Ações BR':'Aç BR','Ações Globais':'Aç GL','Commodities':'Commod','Cripto':'Cripto'};
-  let h=`<div style="display:grid;grid-template-columns:110px ${classes.map(()=>'1fr').join(' ')};gap:2px;align-items:center">`;
+  let h=`<div class="corr-grid" style="grid-template-columns:120px ${classes.map(()=>'minmax(56px,1fr)').join(' ')}">`;
   h+='<div></div>';
-  classes.forEach(c=>{h+=`<div style="font-size:9px;color:var(--g400);text-align:center;padding:2px;line-height:1.2">${short[c]||c}</div>`;});
+  classes.forEach(c=>{h+=`<div class="corr-head">${short[c]||c}</div>`;});
   classes.forEach(row=>{
     const peso=((pesosCls[row]||0)*100).toFixed(0);
-    h+=`<div style="font-size:10px;font-weight:600;padding:2px 0;line-height:1.3">${short[row]||row}<br><span style="font-size:9px;color:var(--g400);font-weight:400">${peso}%</span></div>`;
+    h+=`<div style="font-size:13px;font-weight:600;line-height:1.3">${short[row]||row}<br><span style="font-size:12px;color:var(--ink-3);font-weight:400">${peso}%</span></div>`;
     classes.forEach(col=>{
       const v=CORR[row][col];
       const diag=row===col;
-      h+=`<div class="corr-cell" style="background:${diag?'#0A0A0A':corrColor(v)};color:${diag?'#fff':corrText(v)}" title="${row} × ${col}: ${v}">${diag?'—':v.toFixed(1)}</div>`;
+      h+=`<div class="corr-cell" style="background:${diag?'var(--navy-700)':corrColor(v)};color:${diag?'#fff':corrText(v)}" title="${row} × ${col}: ${v}">${diag?'—':v.toFixed(1)}</div>`;
     });
   });
   h+='</div>';
-  h+='<div style="margin-top:8px;font-size:10px;color:var(--g400)">Correlações estimadas entre classes. Em stress de mercado, tendem a subir para 0,7–0,9.</div>';
+  h+='<div style="margin-top:var(--s3);font-size:12.5px;color:var(--ink-3)">Correlações estimadas entre classes. Em stress de mercado, tendem a subir para 0,7–0,9.</div>';
   el.innerHTML=h;
 }
 
