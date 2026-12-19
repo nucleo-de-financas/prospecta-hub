@@ -83,6 +83,34 @@ button{font-family:inherit}
 .nav-item::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--on-dark);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .nav-item.active::after,.nav-item:hover::after{transform:scaleX(1)}
 .nav-item svg{display:none}
+.nav-group{position:relative;display:flex;align-items:center}
+.nav-group .nav-item svg.nav-chev{display:inline-block;width:10px;height:10px;margin-left:6px;vertical-align:1px;transition:transform .2s var(--ease)}
+.nav-group:hover .nav-chev,.nav-group:focus-within .nav-chev{transform:rotate(180deg)}
+.nav-drop{position:absolute;top:100%;left:-24px;padding-top:14px;display:none;z-index:60}
+.nav-group:hover .nav-drop,.nav-group:focus-within .nav-drop{display:block}
+.nav-drop-in{min-width:240px;background:var(--paper);border-top:2px solid var(--ink);box-shadow:0 18px 40px rgba(10,10,11,.18);padding:var(--s3) 0}
+.nav-drop a{display:block;padding:var(--s2) var(--s5);font-size:14px;color:var(--ink-2);cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.nav-drop a:hover{background:var(--cream);color:var(--ink)}
+.nav-drop a.active{color:var(--ink);font-weight:600}
+.subtabs{display:flex;gap:var(--s6);border-bottom:1px solid var(--line);margin-bottom:var(--s7)}
+.subtab{position:relative;background:none;border:0;padding:0 0 var(--s3);font:inherit;font-size:15px;color:var(--ink-3);cursor:pointer}
+.subtab:hover{color:var(--ink)}
+.subtab.active{color:var(--ink);font-weight:500}
+.subtab.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink)}
+.not-filtros{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s5)}
+.not-chip{height:32px;padding:0 var(--s4);border:1px solid var(--line-2);border-radius:999px;background:transparent;font:inherit;font-size:13px;color:var(--ink-2);cursor:pointer}
+.not-chip:hover{border-color:var(--ink)}
+.not-chip.active{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.not-chip small{opacity:.6;margin-left:4px}
+.not-item{display:grid;grid-template-columns:150px 1fr;gap:var(--s5);padding:var(--s5) 0;border-top:1px solid var(--line)}
+.not-item:last-child{border-bottom:1px solid var(--line)}
+.not-ativo{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.not-quando{font-size:12.5px;color:var(--ink-3);margin-top:4px}
+.not-titulo{font-size:19px;font-weight:400;line-height:1.35;color:var(--ink);text-decoration:none}
+.not-titulo:hover{text-decoration:underline;text-underline-offset:3px}
+.not-fonte{font-size:13px;color:var(--ink-3);margin-top:6px}
+.not-vazio{padding:var(--s7) 0;color:var(--ink-3);font-size:14px}
+.not-rodape{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s5);font-size:12.5px;color:var(--ink-3)}
 .nav-user{justify-self:end;display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s4);border:1px solid rgba(245,244,240,.35);border-radius:var(--r);color:var(--on-dark)}
 .user-av{display:none}
 .user-name{font-size:13px;font-weight:500;line-height:1.2}
@@ -232,10 +260,6 @@ th.num,td.num{padding-right:0;padding-left:var(--s4)}
 .corr-grid{display:grid;gap:2px;align-items:center;min-width:560px}
 .corr-cell{height:44px;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:default}
 .corr-head{font-size:12px;color:var(--ink-3);text-align:center}
-.framework-card{border-top:1px solid var(--ink);padding:var(--s5) 0 var(--s7)}
-.framework-num{font-size:64px;font-weight:200;color:var(--ink);line-height:1;letter-spacing:-.03em}
-.framework-label{margin-top:var(--s4);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
-.framework-desc{margin-top:var(--s4);font-size:15px;color:var(--ink-2);line-height:1.7;max-width:52ch}
 .footnote{margin-top:var(--s5);font-size:12.5px;color:var(--ink-3);line-height:1.6}
 
 /* ── LOGIN ────────────────────────────────────────────────────────── */
@@ -267,6 +291,8 @@ th.num,td.num{padding-right:0;padding-left:var(--s4)}
   .kpi-card:nth-child(4){border-left:none}
 }
 @media (max-width:1024px){
+  .nav-drop{display:none!important}
+  .nav-group .nav-item svg.nav-chev{display:none}
   .site-nav-in{grid-template-columns:auto 1fr;height:auto;padding-top:var(--s4);padding-bottom:0;row-gap:var(--s3)}
   .site-links{grid-column:1 / -1;order:3;overflow-x:auto;gap:var(--s5);padding-bottom:var(--s2)}
   .grid-2{grid-template-columns:minmax(0,1fr);gap:var(--s6)}
@@ -276,6 +302,9 @@ th.num,td.num{padding-right:0;padding-left:var(--s4)}
   .login-card > *{max-width:420px}
 }
 @media (max-width:720px){
+  .not-item{grid-template-columns:1fr;gap:var(--s2)}
+  .not-titulo{font-size:17px}
+  .subtabs{gap:var(--s5)}
   :root{--gutter:20px}
   .brand-div,.brand-name{display:none}
   .nav-user{padding:var(--s1) var(--s3)}
@@ -291,7 +320,6 @@ th.num,td.num{padding-right:0;padding-left:var(--s4)}
   .deriv-row{flex-direction:column;align-items:flex-start;gap:var(--s2)}
   .deriv-notional{text-align:left;min-width:0}
   .card{margin-bottom:var(--s6)}
-  .framework-num{font-size:48px}
   .chart-box,.chart-box.lg{height:230px}
   .atrib-ativo{min-width:92px;font-size:13px}
   .atrib-bar-wrap,.atrib-header > span:nth-child(3),.atrib-bar-row > span:nth-child(3),.atrib-total-row > span:nth-child(3){display:none}
@@ -381,7 +409,13 @@ document.addEventListener('DOMContentLoaded',function(){
       <div class="nav-item active" onclick="showPage('dashboard',this)"><span>Dashboard</span></div>
       <div class="nav-item" onclick="showPage('carteira',this)"><span>Carteira</span></div>
       <div class="nav-item" onclick="showPage('performance',this)"><span>Performance</span></div>
-      <div class="nav-item" onclick="showPage('risco',this)"><span>Gestão de Risco</span></div>
+      <div class="nav-group">
+        <div class="nav-item" data-grupo="gestao" tabindex="0" onclick="showPage('risco')"><span>Gestão</span><svg class="nav-chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 3.5l3 3 3-3"/></svg></div>
+        <div class="nav-drop"><div class="nav-drop-in">
+          <a data-sub="risco" onclick="event.stopPropagation();showPage('risco')">Gestão de risco</a>
+          <a data-sub="noticias" onclick="event.stopPropagation();showPage('noticias')">Notícias</a>
+        </div></div>
+      </div>
     </nav>
     <div class="nav-user">
       <div class="user-av">B</div>
@@ -571,7 +605,10 @@ document.addEventListener('DOMContentLoaded',function(){
 
     <!-- GESTÃO DE RISCO -->
     <div id="page-risco" class="page">
-      <div class="sec-title">Gestão de Risco — Framework Legacy Capital</div>
+      <div class="subtabs">
+        <button class="subtab active" onclick="showPage('risco')">Gestão de risco</button>
+        <button class="subtab" onclick="showPage('noticias')">Notícias</button>
+      </div>
 
       <!-- VaR por Área -->
       <div class="grid-2" style="margin-bottom:var(--s5)">
@@ -601,71 +638,17 @@ document.addEventListener('DOMContentLoaded',function(){
         <div id="matriz-corr" class="table-wrap"></div>
       </div>
 
-      <!-- Teoria -->
-      <div class="sub-title" style="margin-top:var(--s2)">O Framework — teoria por trás</div>
+    </div>
 
-      <div class="grid-2">
-        <!-- Convicção -->
-        <div class="framework-card">
-          <div class="framework-num">1 · 2 · 3</div>
-          <div class="framework-label">Níveis de Convicção</div>
-          <div class="framework-desc">Cada tese recebe um nível de convicção que modula o tamanho da posição. Não é subjetivo — é uma disciplina de sizing que evita posições iguais em teses com qualidades diferentes.</div>
-          <div style="margin-top:var(--s4)">
-            <div class="conv-row">
-              <span class="conv-badge conv-1">1</span>
-              <div><div style="font-size:14px;font-weight:600">Baixa — ½ do tamanho padrão</div><div style="font-size:13px;color:var(--ink-3);margin-top:2px;line-height:1.55">Tese com menos dados ou maior incerteza. Posição pequena permite participar sem risco excessivo.</div></div>
-            </div>
-            <div class="conv-row">
-              <span class="conv-badge conv-2">2</span>
-              <div><div style="font-size:14px;font-weight:600">Padrão — tamanho normal</div><div style="font-size:13px;color:var(--ink-3);margin-top:2px;line-height:1.55">A maioria das posições fica aqui. Convicção razoável com fundamento macro e técnico alinhados.</div></div>
-            </div>
-            <div class="conv-row" style="border:none">
-              <span class="conv-badge conv-3">3</span>
-              <div><div style="font-size:14px;font-weight:600">Alta — 1,5× o tamanho padrão</div><div style="font-size:13px;color:var(--ink-3);margin-top:2px;line-height:1.55">Reservada para assimetrias claras: baixo risco de perda, alto potencial de ganho. "Cheiro de fumaça."</div></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- VaR por área -->
-        <div class="framework-card">
-          <div class="framework-num">VaR</div>
-          <div class="framework-label">Distribuição por Área</div>
-          <div class="framework-desc">A Legacy distribui o orçamento de risco (VaR diário) entre as áreas — igualmente ou ponderado por competência. Isso evita que uma área consuma todo o risco do fundo sem consciência das outras.</div>
-          <div style="margin-top:var(--s4);font-size:13.5px;color:var(--ink-2);line-height:1.9">
-            <div>① Meta de retorno → vol alvo anual (ex: CDI+5% exige ~8% de vol)</div>
-            <div>② Vol anual → VaR diário (÷ √252 × z-score 1,645)</div>
-            <div>③ VaR diário → distribuído por área (RF, Equities, FX/Commodities)</div>
-            <div>④ Dentro de cada área: modula por convicção (1, 2 ou 3)</div>
-            <div>⑤ Checa correlação: se tudo aponta junto, a vol efetiva sobe</div>
-          </div>
-        </div>
-
-        <!-- Hard stop -->
-        <div class="framework-card">
-          <div class="framework-num">10%</div>
-          <div class="framework-label">Hard Stop de Drawdown</div>
-          <div class="framework-desc">A Legacy tem uma regra simples mas inegociável: qualquer estratégia que atingir ~10% de drawdown é zerada. O gestor volta com metade do limite. A filosofia é manter o gestor "oxigenado" — drawdown tira do jogo mais do que P&L negativo.</div>
-          <div style="margin-top:var(--s4);padding:var(--s3) var(--s4);background:var(--neg-bg);border:1px solid #F4CFCB;border-radius:var(--r-md);font-size:13px;line-height:1.6;color:var(--neg)">
-            <strong>Regra:</strong> Bateu o stop → zera tudo → volta com 50% do limite. Sem exceções, salvo eventos extraordinários previamente definidos pelo comitê.
-          </div>
-        </div>
-
-        <!-- Correlação -->
-        <div class="framework-card">
-          <div class="framework-num">ρ</div>
-          <div class="framework-label">Correlação Agregada</div>
-          <div class="framework-desc">O risco mais traiçoeiro é a correlação oculta: posições aparentemente diversificadas que se movem juntas em momentos de stress. REMX, URNM, CPER e IAU podem parecer independentes, mas em risk-off global todos caem ao mesmo tempo.</div>
-          <div style="margin-top:var(--s4);font-size:13.5px;color:var(--ink-2);line-height:1.9">
-            <div>· Correlação &gt; 0,7 → <span style="color:var(--red)">concentração oculta</span></div>
-            <div>· Correlação 0,3–0,7 → <span style="color:var(--amber)">monitorar</span></div>
-            <div>· Correlação &lt; 0,3 → <span style="color:var(--green)">diversificado</span></div>
-          </div>
-        </div>
+    <div id="page-noticias" class="page">
+      <div class="subtabs">
+        <button class="subtab" onclick="showPage('risco')">Gestão de risco</button>
+        <button class="subtab active" onclick="showPage('noticias')">Notícias</button>
       </div>
-
-      <div class="footnote panel-muted">
-        Framework baseado em notas da reunião com Felipe Guerra (CIO) e Roberto Prado (Macro Offshore) da Legacy Capital — Núcleo de Finanças Insper, set/2026.
-      </div>
+      <div class="sec-title">Notícias dos ativos da carteira <span id="not-atualizado"></span></div>
+      <div class="not-filtros" id="not-filtros"></div>
+      <div id="not-lista"><div class="not-vazio">Carregando notícias…</div></div>
+      <div class="not-rodape"><span>Fonte: Yahoo Finance, via backend do fundo. Atualiza a cada 30 minutos. Títulos no idioma original.</span><button class="btn btn-secondary btn-sm" onclick="loadNoticias(true)">Atualizar</button></div>
     </div>
 
   </main>
@@ -1010,19 +993,67 @@ function abrirAtribuicaoDestaques(){
 }
 
 // ── NAV ──
-const TITLES={dashboard:'Dashboard',carteira:'Carteira',performance:'Performance',risco:'Gestão de Risco — Framework Legacy'};
+const TITLES={dashboard:'Dashboard',carteira:'Carteira',performance:'Performance',risco:'Gestão de Risco',noticias:'Notícias'};
+const GRUPO={risco:'gestao',noticias:'gestao'};
 function showPage(id,el){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   document.getElementById('page-'+id).classList.add('active');
   if(el) el.classList.add('active');
   else document.querySelectorAll('.nav-item').forEach(n=>{if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'"+id+"'"))n.classList.add('active');});
+  document.querySelectorAll('.nav-item[data-grupo]').forEach(n=>n.classList.toggle('active',GRUPO[id]===n.dataset.grupo));
+  document.querySelectorAll('.nav-drop a').forEach(a=>a.classList.toggle('active',a.dataset.sub===id));
+  if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.nav-group'))document.activeElement.blur();
   document.getElementById('topbar-title').textContent=TITLES[id]||id;
   if(id==='performance') setTimeout(loadFromAPI,100);
   if(id==='dashboard') setTimeout(loadFromAPI,100);
   if(id==='carteira') setTimeout(loadPesosReais,200);
   if(id==='carteira') setTimeout(loadPesosReais,300);
   if(id==='risco') setTimeout(renderRiscoPage,100);
+  if(id==='noticias') setTimeout(()=>loadNoticias(false),50);
+}
+
+// ── NOTÍCIAS (aba Gestão → Notícias) ──
+let _noticias=null,_notFiltro='todos',_notMax=20;
+function escHTML(t){return String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function tempoRel(ts){
+  if(!ts) return '';
+  const seg=Date.now()/1000-ts;
+  if(seg<3600) return 'há '+Math.max(1,Math.round(seg/60))+' min';
+  if(seg<86400) return 'há '+Math.round(seg/3600)+' h';
+  if(seg<86400*7){const d=Math.round(seg/86400);return 'há '+d+(d===1?' dia':' dias');}
+  return new Date(ts*1000).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});
+}
+async function loadNoticias(forcar){
+  const lista=document.getElementById('not-lista');
+  if(!lista) return;
+  if(_noticias&&!forcar){renderNoticias();return;}
+  lista.innerHTML='<div class="not-vazio">Carregando notícias…</div>';
+  const r=await apiFetch('/api/noticias?limite=60');
+  if(!r||!Array.isArray(r.itens)){
+    lista.innerHTML='<div class="not-vazio">Não foi possível carregar as notícias agora. Tente de novo em alguns minutos.</div>';
+    return;
+  }
+  _noticias=r; renderNoticias();
+}
+function filtrarNoticias(f){_notFiltro=f;_notMax=20;renderNoticias();}
+function maisNoticias(){_notMax+=20;renderNoticias();}
+function renderNoticias(){
+  const itens=(_noticias&&_noticias.itens)||[];
+  const cont={}; itens.forEach(n=>{cont[n.ativo]=(cont[n.ativo]||0)+1;});
+  const ordem=CARTEIRA.map(a=>a.a).filter(a=>cont[a]).concat(Object.keys(cont).filter(a=>!CARTEIRA.some(c=>c.a===a)));
+  if(_notFiltro!=='todos'&&!cont[_notFiltro]) _notFiltro='todos';
+  const chip=(f,txt,n)=>`<button class="not-chip${_notFiltro===f?' active':''}" onclick="filtrarNoticias('${f}')">${escHTML(txt)}<small>${n}</small></button>`;
+  document.getElementById('not-filtros').innerHTML=itens.length?chip('todos','Todos',itens.length)+ordem.map(a=>chip(a,a,cont[a])).join(''):'';
+  const at=document.getElementById('not-atualizado');
+  if(at) at.textContent=_noticias&&_noticias.atualizado?'atualizado '+tempoRel(Date.parse(_noticias.atualizado)/1000):'';
+  const vis=_notFiltro==='todos'?itens:itens.filter(n=>n.ativo===_notFiltro);
+  const el=document.getElementById('not-lista');
+  if(!vis.length){el.innerHTML='<div class="not-vazio">Nenhuma notícia recente para os ativos da carteira.</div>';return;}
+  el.innerHTML=vis.slice(0,_notMax).map(n=>{
+    const link=/^https?:\/\//i.test(n.link||'')?n.link:'#';
+    return `<div class="not-item"><div><div class="not-ativo">${escHTML(n.ativo)}</div><div class="not-quando">${tempoRel(n.ts)}</div></div><div><a class="not-titulo" href="${escHTML(link)}" target="_blank" rel="noopener noreferrer">${escHTML(n.titulo)}</a><div class="not-fonte">${escHTML(n.fonte)}</div></div></div>`;
+  }).join('')+(vis.length>_notMax?`<div style="margin-top:var(--s5)"><button class="btn btn-secondary btn-sm" onclick="maisNoticias()">Mostrar mais (${vis.length-_notMax})</button></div>`:'');
 }
 
 // ── RESUMO CARTEIRA POR CLASSE ──
@@ -1337,14 +1368,14 @@ function navAtribuicao(delta){
   loadAtribuicao(MESES_DISPONIVEIS[ni]);
 }
 
-// ── GESTÃO DE RISCO — Framework Legacy ──
-const AREA_PM={
-  'RF Brasil':    {pm:'Ishimura',cor:'#0A0A0B'},
-  'RF Global':    {pm:'Ishimura',cor:'#6E6F74'},
-  'Ações BR':     {pm:'Bruno',   cor:'#1E6B47'},
-  'Ações Globais':{pm:'Bruno',   cor:'#8DB39C'},
-  'Commodities':  {pm:'Henrique',cor:'#B08A4A'},
-  'Cripto':       {pm:'Henrique',cor:'#7D6A8C'},
+// ── GESTÃO DE RISCO ──
+const AREA_COR={
+  'RF Brasil':    {cor:'#0A0A0B'},
+  'RF Global':    {cor:'#6E6F74'},
+  'Ações BR':     {cor:'#1E6B47'},
+  'Ações Globais':{cor:'#8DB39C'},
+  'Commodities':  {cor:'#B08A4A'},
+  'Cripto':       {cor:'#7D6A8C'},
 };
 const CORR={
   'RF Brasil':    {'RF Brasil':1.0,'RF Global':0.3,'Ações BR':0.2,'Ações Globais':0.1,'Commodities':0.1,'Cripto':0.0},
@@ -1369,10 +1400,10 @@ function calcularVaRArea(){
   const el=document.getElementById('var-areas');
   const maxV=Math.max(...Object.values(areas).map(a=>a.var_contrib));
   if(el) el.innerHTML=Object.entries(areas).map(([nome,dados])=>{
-    const pm=AREA_PM[nome]||{pm:'—',cor:'#999'};
+    const pm=AREA_COR[nome]||{cor:'#999'};
     const varPct=(dados.var_contrib*100).toFixed(3);
     const w=maxV>0?(dados.var_contrib/maxV*100).toFixed(0):0;
-    return`<div class="var-area-card"><div class="var-area-title"><span>${nome} <span style="font-size:13px;color:var(--ink-3);font-weight:400">· ${pm.pm}</span></span><span style="color:var(--neg)">−${varPct}%</span></div><div style="font-size:12.5px;color:var(--ink-3)">Peso ${(dados.peso*100).toFixed(1)}%</div><div class="var-bar"><div class="var-bar-fill" style="width:${w}%;background:${pm.cor}"></div></div></div>`;
+    return`<div class="var-area-card"><div class="var-area-title"><span>${nome}</span><span style="color:var(--neg)">−${varPct}%</span></div><div style="font-size:12.5px;color:var(--ink-3)">Peso ${(dados.peso*100).toFixed(1)}%</div><div class="var-bar"><div class="var-bar-fill" style="width:${w}%;background:${pm.cor}"></div></div></div>`;
   }).join('');
   const elT=document.getElementById('var-total');
   if(elT)elT.textContent='−'+(var_total*100).toFixed(3)+'%';
