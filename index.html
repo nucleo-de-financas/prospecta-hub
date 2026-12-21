@@ -126,6 +126,37 @@ button{font-family:inherit}
 .topbar-date::first-letter{text-transform:uppercase}
 .hero-mark{position:absolute;right:-2%;top:50%;transform:translateY(-50%);width:min(38vw,540px);opacity:.05;right:4%;pointer-events:none}
 
+/* ── SAÚDE DOS DADOS ──────────────────────────────────────────────── */
+.saude-pill{display:inline-flex;align-items:center;gap:10px;margin-top:var(--s4);padding:7px 14px 7px 12px;border:1px solid var(--line-dark);border-radius:999px;background:transparent;color:var(--on-dark-2);font:inherit;font-size:13px;font-weight:400;cursor:pointer;transition:border-color .2s,color .2s}
+.saude-pill:hover{border-color:rgba(245,244,240,.32);color:var(--on-dark)}
+.saude-pill[hidden]{display:none}
+.saude-dot{width:7px;height:7px;border-radius:50%;background:var(--on-dark-3)}
+.saude-pill.ok .saude-dot{background:#6FBF8E}
+.saude-pill.atencao .saude-dot{background:#E2A84B}
+.saude-ov{position:fixed;inset:0;background:rgba(10,10,11,.42);opacity:0;pointer-events:none;transition:opacity .25s;z-index:90}
+.saude-ov.open{opacity:1;pointer-events:auto}
+.saude-dr{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--night);color:var(--on-dark);border-left:1px solid var(--line-dark);transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.7,.2,1);z-index:91;overflow-y:auto;padding:var(--s6) var(--s6) var(--s7)}
+.saude-dr.open{transform:none}
+.saude-x{position:absolute;top:var(--s5);right:var(--s5);background:none;border:0;color:var(--on-dark-3);font-size:22px;line-height:1;cursor:pointer}
+.saude-x:hover{color:var(--on-dark)}
+.saude-h{font-size:28px;font-weight:300;letter-spacing:-.01em;margin:0 0 6px}
+.saude-sub{font-size:13px;color:var(--on-dark-3);margin-bottom:var(--s6)}
+.saude-sec{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-3);margin:var(--s6) 0 var(--s3)}
+.saude-chk{display:grid;grid-template-columns:18px 1fr;gap:10px;padding:11px 0;border-top:1px solid var(--line-dark);font-size:14px}
+.saude-chk:last-child{border-bottom:1px solid var(--line-dark)}
+.saude-chk b{font-weight:500;display:block}
+.saude-chk span{font-size:12.5px;color:var(--on-dark-3)}
+.saude-ic{font-size:13px;line-height:20px}
+.saude-ic.ok{color:#6FBF8E}.saude-ic.no{color:#E2A84B}
+.saude-pt{padding:12px 0;border-top:1px solid var(--line-dark);font-size:14px;line-height:1.45}
+.saude-pt small{display:block;font-size:12px;color:var(--on-dark-3);margin-bottom:2px}
+.saude-hist summary{cursor:pointer;font-size:13px;color:var(--on-dark-2);padding:10px 0;list-style:none}
+.saude-hist summary::-webkit-details-marker{display:none}
+.saude-hist summary::before{content:'+ ';color:var(--on-dark-3)}
+.saude-hist[open] summary::before{content:'– '}
+.saude-hist .saude-pt{font-size:13px;color:var(--on-dark-2)}
+.saude-nota{font-size:12px;color:var(--on-dark-3);line-height:1.5;margin-top:var(--s5)}
+
 /* ── CONTEÚDO ─────────────────────────────────────────────────────── */
 .content{background:var(--paper)}
 .page{display:none;max-width:calc(var(--maxw) + 2*var(--gutter));margin:0 auto;padding:var(--s8) var(--gutter) var(--s9)}
@@ -434,8 +465,14 @@ document.addEventListener('DOMContentLoaded',function(){
     <div class="hero-in">
       <h1 class="page-title" id="topbar-title">Dashboard</h1>
       <span class="topbar-date" id="topbar-date"></span>
+      <button class="saude-pill" id="saude-pill" hidden onclick="abrirSaude()" aria-label="Saúde dos dados"><span class="saude-dot"></span><span id="saude-txt">Conferindo dados</span></button>
     </div>
   </section>
+  <div class="saude-ov" id="saude-ov" onclick="fecharSaude()"></div>
+  <aside class="saude-dr" id="saude-dr" aria-hidden="true">
+    <button class="saude-x" onclick="fecharSaude()" aria-label="Fechar">×</button>
+    <div id="saude-body"></div>
+  </aside>
   <main class="content" id="main-content">
 
     <!-- DASHBOARD -->
@@ -952,7 +989,57 @@ function renderAll(){
   // Carrega pesos reais (pode demorar um pouco)
   setTimeout(loadPesosReais, 1000);
   loadDestaques();
+  loadSaude();
 }
+
+// ── SAÚDE DOS DADOS ──
+// O backend confere a base todo dia às 18h45 (/api/saude): batimento, saltos de cota,
+// calendário, retorno diário, preços da carteira, Tesouros x PU oficial e CDI.
+let _saude = null;
+function fmtDataBR(d){ if(!d) return ''; const [a,m,dd]=String(d).slice(0,10).split('-'); return dd+'/'+m+'/'+a; }
+async function loadSaude(forcar){
+  const r = await apiFetch('/api/saude' + (forcar ? '?forcar=true' : ''));
+  const pill = document.getElementById('saude-pill');
+  if(!r || !r.checagens){ pill.hidden = true; return; }
+  _saude = r;
+  pill.hidden = false;
+  pill.className = 'saude-pill ' + (r.status === 'ok' ? 'ok' : 'atencao');
+  document.getElementById('saude-txt').textContent = r.status === 'ok'
+    ? 'Dados ok'
+    : r.n_pontos + (r.n_pontos === 1 ? ' ponto para conferir' : ' pontos para conferir');
+  renderSaude();
+}
+function renderSaude(){
+  const r = _saude; if(!r) return;
+  const hora = (r.atualizado||'').slice(11,16);
+  let h = '<h2 class="saude-h">Saúde dos dados</h2>'
+    + '<div class="saude-sub">Conferido em ' + escHTML(fmtDataBR(r.atualizado)) + (hora ? ' às ' + escHTML(hora) : '') + '</div>';
+  h += '<div class="saude-sec">Checagens</div>';
+  h += r.checagens.map(c => '<div class="saude-chk"><div class="saude-ic ' + (c.ok ? 'ok">✓' : 'no">!') + '</div><div><b>'
+    + escHTML(c.nome) + '</b><span>' + escHTML(c.detalhe) + '</span></div></div>').join('');
+  if(r.pontos && r.pontos.length){
+    h += '<div class="saude-sec">Pontos para conferir</div>';
+    h += r.pontos.map(p => '<div class="saude-pt"><small>' + escHTML([fmtDataBR(p.data), p.ativo].filter(Boolean).join(' · ') || 'Geral')
+      + '</small>' + escHTML(p.msg) + '</div>').join('');
+  }
+  if(r.historico && r.historico.length){
+    h += '<details class="saude-hist"><summary>Registros antigos, anteriores a ' + escHTML(fmtDataBR(r.ancora)) + ' (' + r.historico.length + ')</summary>'
+      + r.historico.map(p => '<div class="saude-pt"><small>' + escHTML([fmtDataBR(p.data), p.ativo].filter(Boolean).join(' · ')) + '</small>' + escHTML(p.msg) + '</div>').join('')
+      + '</details>';
+  }
+  h += '<p class="saude-nota">Os pontos contam a partir de ' + escHTML(fmtDataBR(r.ancora)) + ', a âncora do histórico. O que vem antes fica só registrado, porque o histórico não é recalculado.</p>';
+  document.getElementById('saude-body').innerHTML = h;
+}
+function abrirSaude(){
+  if(!_saude) return;
+  document.getElementById('saude-ov').classList.add('open');
+  const dr = document.getElementById('saude-dr'); dr.classList.add('open'); dr.setAttribute('aria-hidden','false');
+}
+function fecharSaude(){
+  document.getElementById('saude-ov').classList.remove('open');
+  const dr = document.getElementById('saude-dr'); dr.classList.remove('open'); dr.setAttribute('aria-hidden','true');
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape') fecharSaude(); });
 
 // ── DESTAQUES DO MÊS (Dashboard) ──
 // Mostra os 3 ativos que mais ajudaram e os 3 que mais atrapalharam no último mês fechado,
