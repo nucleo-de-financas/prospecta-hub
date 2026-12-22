@@ -423,16 +423,14 @@ document.addEventListener('DOMContentLoaded',function(){
       <div class="login-hero">Prospecta<br>FIM</div>
       <div class="login-hero-sub">Núcleo de Finanças Insper</div>
     </div>
-    <div class="login-foot">Acesso restrito à equipe Prospecta FIM</div>
+    <div class="login-foot" aria-hidden="true">&nbsp;</div>
   </div>
   <div class="login-card">
     <div class="field">
-      <label for="l-user">Usuário</label>
-      <input id="l-user" type="text" autocomplete="username" placeholder="usuário">
+      <input id="l-user" type="text" autocomplete="username" placeholder="Usuário" aria-label="Usuário">
     </div>
     <div class="field" style="margin-bottom:var(--s6)">
-      <label for="l-pass">Senha</label>
-      <input id="l-pass" type="password" autocomplete="current-password" placeholder="senha">
+      <input id="l-pass" type="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha">
     </div>
     <div id="l-err" class="login-err">Usuário ou senha incorretos.</div>
     <button class="login-btn" onclick="tentarLogin()">Entrar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
