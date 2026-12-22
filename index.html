@@ -117,6 +117,9 @@ button{font-family:inherit}
 .user-av{display:none}
 .user-name{font-size:13px;font-weight:500;line-height:1.2}
 .user-role{font-size:12px;color:var(--on-dark-3);line-height:1.2}
+.user-sair{margin-left:var(--s3);padding:0 0 0 var(--s4);border:0;border-left:1px solid rgba(245,244,240,.22);background:none;color:var(--on-dark-2);font:inherit;font-size:13px;cursor:pointer;align-self:stretch;display:flex;align-items:center;gap:6px;transition:color .2s}
+.user-sair:hover{color:var(--on-dark)}
+.user-sair svg{width:14px;height:14px}
 
 /* ── HERO ─────────────────────────────────────────────────────────── */
 .hero{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 85% 40%,#1A1A1D 0%,var(--night) 55%);color:var(--on-dark);border-bottom:1px solid var(--line-dark)}
@@ -386,6 +389,16 @@ function tentarLogin(){
   }
 }
 
+function sair(){
+  try{localStorage.removeItem('pf_auth');}catch(e){}
+  document.getElementById('app-root').style.display='none';
+  document.getElementById('login-screen').style.display='';
+  document.getElementById('l-user').value='';
+  document.getElementById('l-pass').value='';
+  window.scrollTo(0,0);
+  document.getElementById('l-user').focus();
+}
+
 document.addEventListener('DOMContentLoaded',function(){
   try{
     if(localStorage.getItem('pf_auth')==='1'){
@@ -408,7 +421,7 @@ document.addEventListener('DOMContentLoaded',function(){
     <div class="login-top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDUuNSA2NSIgZmlsbD0ibm9uZSI+PGcgZmlsbD0iI2Y1ZjRmMCI+PHBhdGggZD0iTTIwLjQgMS4wIEwyMC45IDIuNyBDMTguMCA1LjUgMTMuMiAxMC4wIDEzLjAgMTQuNSBDMTIuOCAxOS41IDE2LjUgMjMuMiAyMS44IDIyLjYgTDM3LjMgMTAuMSBMNTAuOSAxMC4yIEw1MC45IDExLjggTDM2LjggMjMuNSBMMzUuMCAyNC40IEwzNS4yIDI1LjkgQzQxLjUgMjcuOCA0Ni4wIDMxLjAgNDcuOSAzNC4wIEM0OC45IDM1LjggNDkuMCAzNy41IDQ5LjAgMzguNSBMNDguOCA0NS45IEM0Ni4wIDQxLjAgNDEuNSAzNy4wIDM1LjUgMzUuMCBDMzEuNSAzMy42IDI4LjUgMzEuOCAyNi41IDMyLjQgQzIzLjUgMzMuMyAyMS4wIDM1LjUgMjEuMCAzOC40IEw1MS44IDYzLjkgTDM1LjcgNjMuOSBMNS4xIDM3LjkgTDUuMSAzNi4yIEwxMy4wIDI5LjQgTDEwLjAgMjguNiBDNi41IDI3LjQgMy4wIDI2LjIgMS44IDIzLjggQzAuOCAyMS44IDEuNiAxOC41IDMuMSAxNi4yIEwxMy40IDYuMCBDMTYuMCAzLjUgMTguNSAyLjIgMjAuNCAxLjAgWiIvPjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KC0xIDAgMCAxIDEwNS41IDApIiBkPSJNMjAuNCAxLjAgTDIwLjkgMi43IEMxOC4wIDUuNSAxMy4yIDEwLjAgMTMuMCAxNC41IEMxMi44IDE5LjUgMTYuNSAyMy4yIDIxLjggMjIuNiBMMzcuMyAxMC4xIEw1MC45IDEwLjIgTDUwLjkgMTEuOCBMMzYuOCAyMy41IEwzNS4wIDI0LjQgTDM1LjIgMjUuOSBDNDEuNSAyNy44IDQ2LjAgMzEuMCA0Ny45IDM0LjAgQzQ4LjkgMzUuOCA0OS4wIDM3LjUgNDkuMCAzOC41IEw0OC44IDQ1LjkgQzQ2LjAgNDEuMCA0MS41IDM3LjAgMzUuNSAzNS4wIEMzMS41IDMzLjYgMjguNSAzMS44IDI2LjUgMzIuNCBDMjMuNSAzMy4zIDIxLjAgMzUuNSAyMS4wIDM4LjQgTDUxLjggNjMuOSBMMzUuNyA2My45IEw1LjEgMzcuOSBMNS4xIDM2LjIgTDEzLjAgMjkuNCBMMTAuMCAyOC42IEM2LjUgMjcuNCAzLjAgMjYuMiAxLjggMjMuOCBDMC44IDIxLjggMS42IDE4LjUgMy4xIDE2LjIgTDEzLjQgNi4wIEMxNi4wIDMuNSAxOC41IDIuMiAyMC40IDEuMCBaIi8+PC9nPjwvc3ZnPg==" alt="Núcleo de Finanças Insper"><span class="brand-div"></span><span>Prospecta FIM</span></div>
     <div>
       <div class="login-hero">Prospecta<br>FIM</div>
-      <div class="login-hero-sub">Núcleo de Finanças · Insper</div>
+      <div class="login-hero-sub">Núcleo de Finanças Insper</div>
     </div>
     <div class="login-foot">Acesso restrito à equipe Prospecta FIM</div>
   </div>
@@ -455,6 +468,7 @@ document.addEventListener('DOMContentLoaded',function(){
         <div class="user-name">Bruno Clini</div>
         <div class="user-role">Diretor de Asset Management</div>
       </div>
+      <button class="user-sair" onclick="sair()" title="Sair do Hub">Sair<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5H3.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1H6"/><path d="M10.5 11 13.5 8l-3-3"/><path d="M13.5 8H6"/></svg></button>
     </div>
   </div>
 </header>
