@@ -237,6 +237,10 @@ th.num,td.num{padding-right:0;padding-left:var(--s4)}
 .deriv-name{font-size:16px;font-weight:400;color:var(--ink)}
 .deriv-meta{margin-top:2px;font-size:12.5px;color:var(--ink-3);line-height:1.5}
 .deriv-right{display:flex;align-items:center;gap:var(--s4);flex-shrink:0}
+.deriv-row.encerrado,tr.encerrado{opacity:.45}
+.encerrado .deriv-name,tr.encerrado td:first-child{text-decoration:line-through}
+.deriv-res{min-width:64px;text-align:right;font-size:20px;font-weight:300;letter-spacing:-.02em;white-space:nowrap}
+.deriv-res.pos{color:var(--pos)}.deriv-res.neg{color:var(--neg)}
 .deriv-notional{min-width:64px;text-align:right;font-size:20px;font-weight:300;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
 /* Destaques do mês */
 .dest-total{font-size:13px;color:var(--ink-3)}
@@ -504,14 +508,14 @@ document.addEventListener('DOMContentLoaded',function(){
         </div>
         <div>
           <div class="card">
-            <div class="card-hdr"><div class="card-title">Derivativos ativos</div></div>
-            <div class="deriv-row"><div><div class="deriv-name">EUR/BRL</div><div class="deriv-meta">Entrada 24/04/2026 · realização parcial 06/10 @ 5,5885 (+0,19% PL)</div></div><div class="deriv-right"><span class="pill pill-red">Vendido</span><div class="deriv-notional">4,0%</div></div></div>
-            <div class="deriv-row"><div><div class="deriv-name">MXN/CAD</div><div class="deriv-meta">Entrada 27/04/2026</div></div><div class="deriv-right"><span class="pill pill-green">Comprado</span><div class="deriv-notional">3,0%</div></div></div>
+            <div class="card-hdr"><div class="card-title">Derivativos</div></div>
             <div class="deriv-row"><div><div class="deriv-name">USD/BRL Long</div><div class="deriv-meta">Entrada 26/10/2026 @ 5,4100 · hedge pós-eleição Lula</div></div><div class="deriv-right"><span class="pill pill-green">Comprado</span><div class="deriv-notional">20,0%</div></div></div>
             <div class="deriv-row"><div><div class="deriv-name">5s10s IRS Steepener</div><div class="deriv-meta">Entrada 16/09/2026 · Rec 5Y USD 9,5M @ 4,79% / Pag 10Y USD 5M @ 4,94% · spread 15→35bps</div></div><div class="deriv-right"><span class="pill pill-green">Steepener</span><div class="deriv-notional">12,6%</div></div></div>
             <div class="deriv-row"><div><div class="deriv-name">IBOVL210/220 Bull Spread</div><div class="deriv-meta">Entrada 02/10/2026 · C 2000 IBOVL210 @ 3830 / V 2000 IBOVL220 @ 1735 · venc. dez/26</div></div><div class="deriv-right"><span class="pill pill-green">Spread de Compra</span><div class="deriv-notional">0,36%</div></div></div>
-            <div class="deriv-row"><div><div class="deriv-name">Long SONIA 3M U27 (SO3U27)</div><div class="deriv-meta">Entrada 10/11/2026 · Buy 30 contratos @ 95,190 (4,81%) · £30M nocional · target 4,60% (−21bps) · stop 5,00% (+19bps)</div></div><div class="deriv-right"><span class="pill pill-green">Comprado</span><div class="deriv-notional">+0,97% / −0,98%</div></div></div>
 
+            <div class="deriv-row encerrado"><div><div class="deriv-name">EUR/BRL</div><div class="deriv-meta">Vendido · 24/04/2026 → 22/12/2026 @ 6,0538 · realização parcial em 06/10 (+0,19%)</div></div><div class="deriv-right"><span class="pill pill-white">Encerrado</span><div class="deriv-res pos">+0,14%</div></div></div>
+            <div class="deriv-row encerrado"><div><div class="deriv-name">MXN/CAD</div><div class="deriv-meta">Comprado · 27/04/2026 → 22/12/2026 @ 0,07138</div></div><div class="deriv-right"><span class="pill pill-white">Encerrado</span><div class="deriv-res neg">−0,21%</div></div></div>
+            <div class="deriv-row encerrado"><div><div class="deriv-name">Long SONIA 3M U27 (SO3U27)</div><div class="deriv-meta">Comprado · 10/11/2026 @ 95,190 → 22/12/2026 @ 95,430 (+24 bps, +£18.000)</div></div><div class="deriv-right"><span class="pill pill-white">Encerrado</span><div class="deriv-res pos">+1,08%</div></div></div>
           </div>
           <div class="card" id="destaques" style="margin-bottom:0">
             <div class="card-hdr"><div class="card-title" id="dest-title">Destaques do mês</div><span class="dest-total" id="dest-total"></span></div>
@@ -562,8 +566,8 @@ document.addEventListener('DOMContentLoaded',function(){
       <div class="card"><div class="card-hdr"><div class="card-title">Derivativos — exposição nocional</div></div>
         <div class="table-wrap"><table><thead><tr><th>Instrumento</th><th>Direção</th><th>Notional</th><th>Entrada</th><th>Bloomberg</th></tr></thead>
         <tbody>
-          <tr><td style="font-weight:600">EUR/BRL</td><td><span class="pill pill-red">Vendido</span></td><td style="font-weight:600">4,0%</td><td style="white-space:nowrap">24/04/2026</td><td style="color:var(--ink-3);font-size:13px;min-width:260px;line-height:1.5">EUR BRL Curncy · Entrada 5,8660 · realização parcial 06/10 @ 5,5885 (4% → fechado, P&amp;L +R$22.142 / +0,19% PL) · 4% residual ativo</td></tr>
-          <tr><td style="font-weight:600">MXN/CAD</td><td><span class="pill pill-green">Comprado</span></td><td style="font-weight:600">3,0%</td><td style="white-space:nowrap">27/04/2026</td><td style="color:var(--ink-3);font-size:13px;min-width:260px;line-height:1.5">MXN CAD Curncy</td></tr>
+          <tr class="encerrado"><td style="font-weight:600">EUR/BRL</td><td><span class="pill pill-white">Encerrado</span></td><td style="font-weight:600;color:var(--pos)">+0,14%</td><td style="white-space:nowrap">24/04 → 22/12/2026</td><td style="color:var(--ink-3);font-size:13px;min-width:260px;line-height:1.5">EUR BRL Curncy · Entrada 5,8660 · realização parcial 06/10 @ 5,5885 (4% → fechado, P&amp;L +R$22.142 / +0,19% PL) · 4% residual encerrado em 22/12 @ 6,0538 (+R$17.040 / +0,14% PL, já na cota pela marcação diária)</td></tr>
+          <tr class="encerrado"><td style="font-weight:600">MXN/CAD</td><td><span class="pill pill-white">Encerrado</span></td><td style="font-weight:600;color:var(--neg)">−0,21%</td><td style="white-space:nowrap">27/04 → 22/12/2026</td><td style="color:var(--ink-3);font-size:13px;min-width:260px;line-height:1.5">MXN CAD Curncy · entrada 0,078671 · saída 22/12 @ 0,07138 (−R$25.120 / −0,21% PL, já na cota pela marcação diária)</td></tr>
             <tr>
               <td style="font-weight:600">USD/BRL Long</td>
               <td><span class="pill pill-green">Comprado</span></td>
@@ -585,12 +589,12 @@ document.addEventListener('DOMContentLoaded',function(){
               <td style="white-space:nowrap">02/10/2026 · venc. dez/26</td>
               <td style="color:var(--ink-3);font-size:13px;min-width:260px;line-height:1.5">C 2000 IBOVL210 @ 3830 / V 2000 IBOVL220 @ 1735 · custo liq R$41.900 · max gain R$158.100 (1,35% PL) · BE IBOV 212.095 · risco eleitoral</td>
             </tr>
-            <tr>
+            <tr class="encerrado">
               <td style="font-weight:600">Long SONIA 3M U27 (SO3U27)</td>
-              <td><span class="pill pill-green">Comprado</span></td>
-              <td style="font-weight:600">+0,97% / −0,98%</td>
-              <td style="white-space:nowrap">10/11/2026 · 9 meses</td>
-              <td style="color:var(--ink-3);font-size:13px;min-width:260px;line-height:1.5">Buy 30 contratos @ 95,190 (4,81%) · £30M nocional · £750/bp · target 4,60% (−21bps, +£15.750) · stop 5,00% (+19bps, −£14.250) · ICE Futures Europe</td>
+              <td><span class="pill pill-white">Encerrado</span></td>
+              <td style="font-weight:600;color:var(--pos)">+1,08%</td>
+              <td style="white-space:nowrap">10/11 → 22/12/2026</td>
+              <td style="color:var(--ink-3);font-size:13px;min-width:260px;line-height:1.5">Buy 30 contratos @ 95,190 (4,81%) · £30M nocional · £750/bp · target 4,60% (−21bps, +£15.750) · stop 5,00% (+19bps, −£14.250) · ICE Futures Europe · <b>saída 22/12 @ 95,430 (ajuste ICE), +24bps = +£18.000 ≈ +R$130.338 (GBP/BRL 7,241) = +1,08% PL</b></td>
             </tr>
 
 
