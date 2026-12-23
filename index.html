@@ -891,11 +891,13 @@ function updateChartsFromAPI(cotas, metricas) {
   const cdiMVals = monthlyKeys.map(k => (metricas.cdi_monthly?.[k] || 0) * 100);
 
   // Amostrar para não sobrecarregar os gráficos (máx 60 pontos)
+  // (a última cota entra sempre, para o gráfico terminar no dia mais recente)
   const step = Math.max(1, Math.floor(sorted.length / 60));
-  const sampledLabels = labels.filter((_, i) => i % step === 0);
-  const sampledCota   = cotaVals.filter((_, i) => i % step === 0);
-  const sampledCDI    = cdiVals.filter((_, i) => i % step === 0);
-  const sampledDD     = ddVals.filter((_, i) => i % step === 0);
+  const naAmostra = (_, i) => i % step === 0 || i === sorted.length - 1;
+  const sampledLabels = labels.filter(naAmostra);
+  const sampledCota   = cotaVals.filter(naAmostra);
+  const sampledCDI    = cdiVals.filter(naAmostra);
+  const sampledDD     = ddVals.filter(naAmostra);
 
   // Rebuild charts
   ['chart-retorno','chart-dd','chart-mensal'].forEach(id => {
